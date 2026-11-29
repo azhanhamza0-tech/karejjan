@@ -295,7 +295,7 @@ const HOME_COPY: Record<
     heroTitle2: 'داهاتووت دروست بکە.',
     heroDesc: 'لە هەنگاوی یەکەمەوە تا دروستکردنی بیرۆکە گەورەکانت، پێکەوە کۆدنوسی فێر دەبین.',
     heroPrimaryCta: 'دەست بە فێربوون بکە ←',
-    heroSecondaryCta: 'وانە ڤیدیۆییەکان (Mux)',
+    heroSecondaryCta: 'وانە ڤیدیۆییەکان',
     heroTagline: 'زانست بە زمانی دایک، ڕێگایەک بۆ داهاتوو',
     equationValue: '٢+٢=١',
     equationSub: 'پێکەوە بەهێزترین',
@@ -351,7 +351,7 @@ const HOME_COPY: Record<
     heroTitle2: 'پاشەڕۆژا خۆ ئاڤا بکە.',
     heroDesc: 'ژ پێنگاڤا ئێکێ هەتا ئاڤاکرنا هزرێن خۆ یێن مەزن، پێکڤە کۆدنڤیسینێ فێردبین.',
     heroPrimaryCta: 'دەست ب فێربوونێ بکە ←',
-    heroSecondaryCta: 'وانەیێن ڤیدیۆ (Mux)',
+    heroSecondaryCta: 'وانەیێن ڤیدیۆ',
     heroTagline: 'زانست ب زمانێ دایکێ، ڕێکەک بۆ پاشەڕۆژێ',
     equationValue: '٢+٢=١',
     equationSub: 'پێکڤە بهێزترین',
@@ -407,7 +407,7 @@ const HOME_COPY: Record<
     heroTitle2: 'واصنع مستقبلك.',
     heroDesc: 'من الخطوة الأولى وحتى بناء مشاريعك الكبرى، نتعلّم البرمجة معاً خطوة بخطوة.',
     heroPrimaryCta: 'ابدأ التعلّم الآن ←',
-    heroSecondaryCta: 'دروس الفيديو (Mux)',
+    heroSecondaryCta: 'دروس الفيديو',
     heroTagline: 'العلم بلغة الأم، طريقك نحو المستقبل',
     equationValue: '٢+٢=١',
     equationSub: 'معاً أقوى',
@@ -463,7 +463,7 @@ const HOME_COPY: Record<
     heroTitle2: 'build your future.',
     heroDesc: 'From your very first tag to building full projects, we master software engineering together.',
     heroPrimaryCta: 'Start learning →',
-    heroSecondaryCta: 'Video Academy (Mux)',
+    heroSecondaryCta: 'Video Academy',
     heroTagline: 'Knowledge in our native tongue, a path to tomorrow',
     equationValue: '٢+٢=١',
     equationSub: 'Together Stronger',
@@ -484,7 +484,7 @@ const HOME_COPY: Record<
     b2Title: 'Learn by doing',
     b2Sub: 'Built-in practice after every 3 lessons',
     b3Title: 'At your own pace',
-    b3Sub: 'Live Code Lab & Mux video anytime',
+    b3Sub: 'Live Code Lab & HD video anytime',
     b4Title: 'Grow together',
     b4Sub: 'AI Tutor & supportive coding community',
     coursesEyebrow: 'FIRST STEP TOWARD THE FUTURE',
@@ -501,7 +501,7 @@ const HOME_COPY: Record<
     practiceCardCta: 'Start practice →',
     featuresEyebrow: 'ALL karejan FEATURES',
     featuresHeading: 'Every learning tool in one ecosystem',
-    featuresSub: 'Mux HD Video Academy, Live Code Lab, AI Tutor, 6 Appearance Themes & TOP 50 AI Tools.',
+    featuresSub: 'HD Video Academy, Live Code Lab, AI Tutor, 6 Appearance Themes & TOP 50 AI Tools.',
     adminShortcut: 'Admin Console',
     mottoEyebrow: 'LEARNING TOGETHER',
     mottoTitle: 'United, we write the future.',
@@ -570,11 +570,11 @@ export const HomeView: React.FC = () => {
       {
         id: 'video-academy',
         view: 'videos',
-        badge: publishedVideoCount > 0 ? `${publishedVideoCount} MUX HD` : 'MUX HD',
+        badge: publishedVideoCount > 0 ? `${publishedVideoCount} HD VIDEO` : 'HD VIDEO',
         toneClass: TONE_MAP.blue,
-        searchKeys: 'video lessons mux playback hd tutorials courses playlists',
+        searchKeys: 'video lessons hd playback tutorials courses playlists',
         icon: <Film className="h-5 w-5" />,
-        title: { ckb: 'وانە ڤیدیۆییەکان (Mux Video)', kmr: 'وانەیێن ڤیدیۆیی (Mux)', ar: 'أكاديمية الفيديو (Mux)', en: 'Video Lessons (Mux HD)' },
+        title: { ckb: 'وانە ڤیدیۆییەکان', kmr: 'وانەیێن ڤیدیۆیی', ar: 'أكاديمية الفيديو', en: 'Video Lessons (HD)' },
         subtitle: { ckb: 'وانەی ڤیدیۆیی و پڕۆژە', kmr: 'وانەیێن ڤیدیۆیی', ar: 'دروس مرئية منظمة', en: 'Adaptive HD video courses' },
         desc: {
           ckb: 'سەیرکردنی وانە ڤیدیۆییەکان بە کوالێتی بەرز لەناو فرەیمێکی سینەمایی، پۆلێنکراو بەپێی زمان و جۆر.',
@@ -714,7 +714,7 @@ export const HomeView: React.FC = () => {
     { label: 'PYTHON', action: () => handleOpenCourse('python') },
     { label: 'REACT', action: () => handleOpenCourse('react') },
     { label: 'TYPESCRIPT', action: () => handleOpenCourse('tsx') },
-    { label: 'MUX VIDEO', action: () => setActiveView('videos') },
+    { label: 'VIDEO LESSONS', action: () => setActiveView('videos') },
     { label: 'CODE LAB', action: () => setActiveView('editor') },
     { label: 'AI TUTOR', action: () => setActiveView('ai') },
   ];
@@ -728,7 +728,7 @@ export const HomeView: React.FC = () => {
       >
         <div
           dir="ltr"
-          className="mx-auto flex min-h-[48px] max-w-[1200px] items-center justify-center gap-7 sm:gap-9 px-4 sm:px-6 whitespace-nowrap text-[11px] font-bold tracking-[0.04em]"
+          className="mx-auto flex min-h-[48px] max-w-[1200px] items-center justify-start md:justify-center gap-5 sm:gap-9 px-4 sm:px-6 whitespace-nowrap text-[11px] font-bold tracking-[0.04em]"
         >
           {topicStripItems.map((item) => (
             <button
@@ -745,36 +745,36 @@ export const HomeView: React.FC = () => {
 
       {/* 1. Kurdish Heritage Main Hero (Ultra-clean, zero clutter) */}
       <section className="kj-hero-heritage">
-        <div className="relative mx-auto grid min-h-[540px] max-w-[1200px] grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_500px] lg:gap-16 lg:py-16">
+        <div className="relative mx-auto grid min-h-[460px] sm:min-h-[540px] max-w-[1200px] grid-cols-1 items-center gap-8 px-4 py-9 sm:px-6 sm:py-12 lg:grid-cols-[1fr_500px] lg:gap-16 lg:py-16">
           {/* Copy Column */}
-          <div className="text-start">
+          <div className="min-w-0 text-start">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/8 px-3.5 py-2 text-xs font-bold text-[var(--kj-band-accent)]">
               <span className="kj-kurdish-flag" role="img" aria-label="Kurdistan Flag" />
               <span>{copy.heroBadgeText}</span>
             </div>
 
-            <h1 className="mt-6 text-[36px] font-extrabold leading-[1.42] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[58px]">
+            <h1 className="mt-5 sm:mt-6 text-[30px] font-extrabold leading-[1.35] sm:leading-[1.42] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[58px]">
               {copy.heroTitle1}
               <br />
               <span className="text-[var(--kj-band-accent)]">{copy.heroTitle2}</span>
             </h1>
 
-            <p className="mt-3 max-w-[540px] text-[15px] leading-[1.95] text-[var(--kj-band-muted)] sm:text-[17px]">
+            <p className="mt-3 max-w-[540px] text-[14.5px] leading-[1.9] text-[var(--kj-band-muted)] sm:text-[17px] sm:leading-[1.95]">
               {copy.heroDesc}
             </p>
 
-            <p className="kj-tagline-bar mt-7 flex items-center gap-3 text-[13px] font-medium text-[var(--kj-band-muted)]">
+            <p className="kj-tagline-bar mt-6 sm:mt-7 flex items-center gap-3 text-[12.5px] sm:text-[13px] font-medium text-[var(--kj-band-muted)]">
               <span>{copy.heroTagline}</span>
             </p>
           </div>
 
           {/* Visual Showcase Column (.visual + Orbit + ٢+٢=١ + hello-kurdistan.html) */}
-          <div dir="ltr" className="relative mx-auto w-full max-w-[500px] px-3 py-8 sm:px-7">
+          <div dir="ltr" className="relative mx-auto w-full min-w-0 max-w-[500px] px-1 pt-9 pb-6 sm:px-7 sm:py-8">
             <div className="kj-hero-orbit" aria-hidden="true" />
 
             {/* Top-Right Gold Equation Badge (٢+٢=١) */}
-            <div className="kj-equation-badge absolute end-0 sm:-end-2 top-0 z-20 rounded-[15px] px-4 py-3 sm:px-5 sm:py-3.5 text-center font-extrabold">
-              <span className="block text-[18px] sm:text-[22px] tracking-[1px] leading-none">
+            <div className="kj-equation-badge absolute end-1 sm:-end-2 top-0 z-20 rounded-[14px] sm:rounded-[15px] px-3.5 py-2 sm:px-5 sm:py-3.5 text-center font-extrabold">
+              <span className="block text-[16px] sm:text-[22px] tracking-[1px] leading-none">
                 {copy.equationValue}
               </span>
               <small
@@ -788,14 +788,14 @@ export const HomeView: React.FC = () => {
             {/* Code Window Frame */}
             <div
               aria-label="hello-kurdistan.html interactive code preview"
-              className="relative z-10 overflow-hidden rounded-[18px] border border-[var(--kj-code-surface-border)] bg-[var(--kj-code-surface)] text-[var(--kj-code-surface-ink)] shadow-[0_24px_60px_rgba(0,23,13,0.48)]"
+              className="relative z-10 w-full max-w-full overflow-hidden rounded-[18px] border border-[var(--kj-code-surface-border)] bg-[var(--kj-code-surface)] text-[var(--kj-code-surface-ink)] shadow-[0_24px_60px_rgba(0,23,13,0.48)]"
             >
-              <div className="flex items-center justify-between bg-[var(--kj-soft)] px-5 py-4 text-[11px] font-semibold text-[var(--kj-muted)]">
+              <div className="flex items-center justify-between bg-[var(--kj-soft)] px-4 sm:px-5 py-3.5 sm:py-4 text-[11px] font-semibold text-[var(--kj-muted)]">
                 <span className="tracking-[4px] opacity-80">●●●</span>
-                <span className="font-mono">{copy.codeFilename}</span>
+                <span className="truncate font-mono">{copy.codeFilename}</span>
               </div>
 
-              <div className="overflow-x-auto px-5 py-6 sm:px-7 font-mono text-[12px] sm:text-[13.5px] leading-[2.25] whitespace-pre">
+              <div className="w-full max-w-full overflow-x-auto px-4 py-5 sm:px-7 sm:py-6 font-mono text-[12px] sm:text-[13.5px] leading-[2.2] sm:leading-[2.25] whitespace-pre">
                 <div><span className="text-[var(--kj-muted)] me-3">01</span>&lt;!DOCTYPE html&gt;</div>
                 <div><span className="text-[var(--kj-muted)] me-3">02</span>&lt;html&gt;</div>
                 <div><span className="text-[var(--kj-muted)] me-3">03</span>  &lt;body&gt;</div>
@@ -1077,9 +1077,9 @@ export const HomeView: React.FC = () => {
       </section>
 
       {/* 5. Community Unity Motto Banner (.motto) + Live Daily Challenge */}
-      <section id="community" className="mx-auto max-w-[1200px] px-4 pt-6 pb-20 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-[24px] border border-[var(--kj-border-strong)] bg-[var(--kj-final-bg)] p-7 sm:p-12 lg:flex-row lg:items-center">
-          <div className="text-start max-w-xl">
+      <section id="community" className="mx-auto max-w-[1200px] px-4 pt-6 pb-16 sm:pb-20 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-6 sm:gap-8 rounded-[24px] border border-[var(--kj-border-strong)] bg-[var(--kj-final-bg)] p-5 sm:p-12 lg:flex-row lg:items-center">
+          <div className="min-w-0 text-start max-w-xl">
             <span className="text-xs font-extrabold text-[var(--kj-green)]">
               {copy.mottoEyebrow}
             </span>

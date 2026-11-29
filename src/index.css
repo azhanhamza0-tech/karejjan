@@ -366,6 +366,8 @@
     scroll-behavior: smooth;
     background: var(--kj-paper);
     color: var(--kj-ink);
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   html[dir='rtl'] {
@@ -375,6 +377,8 @@
   body {
     background: var(--kj-paper);
     color: var(--kj-ink);
+    overflow-x: clip;
+    max-width: 100%;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
@@ -705,8 +709,8 @@
 
 .kj-hero-orbit {
   position: absolute;
-  width: 420px;
-  height: 420px;
+  width: min(82vw, 420px);
+  height: min(82vw, 420px);
   border: 1px solid color-mix(in srgb, var(--kj-band-accent) 20%, transparent);
   border-radius: 9999px;
   left: 50%;

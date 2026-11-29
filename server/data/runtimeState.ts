@@ -395,7 +395,7 @@ export function upsertPersistedVideoLesson(
 ): { ok: true; video: ServerVideoLesson } | { ok: false; error: string } {
   const playbackId = extractServerMuxPlaybackId(rawBody?.muxPlaybackId);
   if (!playbackId) {
-    return { ok: false, error: 'Valid Mux Playback ID is required (8-80 alphanumeric chars or Mux URL).' };
+    return { ok: false, error: 'Valid Video Playback ID is required (8-80 alphanumeric chars or stream URL).' };
   }
   const title = typeof rawBody?.title === 'string' ? rawBody.title.trim().slice(0, 200) : '';
   if (!title) {

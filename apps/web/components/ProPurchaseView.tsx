@@ -281,7 +281,7 @@ export const ProPurchaseView: React.FC = () => {
             {t.pro.selectMethod}
           </h2>
 
-          <div className="mb-5 grid grid-cols-3 gap-2">
+          <div className="mb-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
             {enabledMethods.map((method) => {
               const active = activeMethod?.id === method.id;
               return (

@@ -144,21 +144,21 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
   return (
     <div ref={headerRef} className="sticky top-0 z-40 border-b border-[var(--kj-border)] bg-[var(--kj-card)]/95 backdrop-blur transition-colors duration-250">
       <div className="kj-kurdish-topline w-full" aria-hidden="true" />
-      <header className="mx-auto flex min-h-[74px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
+      <header className="mx-auto flex min-h-[64px] sm:min-h-[74px] max-w-[1280px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6">
         {/* Zone 1: Brand Mark + karejan */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer text-start group"
+          className="inline-flex min-w-0 items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 cursor-pointer text-start group"
           aria-label="karejan Home"
         >
           <KarejanMark
             size={40}
-            className="transition-transform group-hover:scale-[1.04]"
+            className="max-sm:!h-8 max-sm:!w-8 transition-transform group-hover:scale-[1.04]"
           />
           <span
             dir="ltr"
-            className="text-[22px] font-extrabold tracking-[-0.04em] text-[var(--kj-ink)]"
+            className="text-[19px] sm:text-[22px] font-extrabold tracking-[-0.04em] text-[var(--kj-ink)]"
           >
             kare<strong className="font-extrabold text-[var(--kj-green)]">jan</strong>
           </span>
@@ -253,7 +253,7 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
         </nav>
 
         {/* Zone 3: Search Pill + Language + 6-Theme Appearance Popover + Actions */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {onOpenSearch && (
             <>
               <button
@@ -277,9 +277,9 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
                 onClick={onOpenSearch}
                 title={t.common.search}
                 aria-label={t.common.search}
-                className="flex xl:hidden h-9 w-9 items-center justify-center rounded-full border border-[var(--kj-border)] bg-[var(--kj-soft)] text-[var(--kj-ink)] hover:border-[var(--kj-green)] hover:text-[var(--kj-green)] transition-colors cursor-pointer"
+                className="flex xl:hidden h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[var(--kj-border)] bg-[var(--kj-soft)] text-[var(--kj-ink)] hover:border-[var(--kj-green)] hover:text-[var(--kj-green)] transition-colors cursor-pointer"
               >
-                <Search className="h-4 w-4" />
+                <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </button>
             </>
           )}
@@ -295,7 +295,7 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
                 setAccountMenuOpen(false);
               }}
               aria-label={t.common.language}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--kj-border)] bg-[var(--kj-soft)] px-2.5 text-xs font-semibold text-[var(--kj-ink)] hover:border-[var(--kj-green)] transition-colors cursor-pointer"
+              className="inline-flex h-8 sm:h-9 items-center gap-1 sm:gap-1.5 rounded-full border border-[var(--kj-border)] bg-[var(--kj-soft)] px-2 sm:px-2.5 text-xs font-semibold text-[var(--kj-ink)] hover:border-[var(--kj-green)] transition-colors cursor-pointer"
             >
               <Globe className="h-3.5 w-3.5 text-[var(--kj-green)]" />
               <span className="hidden sm:inline">{COMPACT_LOCALE_LABEL[locale]}</span>
@@ -303,7 +303,7 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
             </button>
 
             {langMenuOpen && (
-              <div className="absolute end-0 mt-2 w-44 rounded-[14px] border border-[var(--kj-border-strong)] bg-[var(--kj-card)] p-1.5 shadow-xl">
+              <div className="absolute end-0 mt-2 w-44 max-w-[calc(100vw-1.5rem)] rounded-[14px] border border-[var(--kj-border-strong)] bg-[var(--kj-card)] p-1.5 shadow-xl">
                 {LOCALES.map((code) => (
                   <button
                     key={code}
@@ -339,7 +339,7 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
               title={appearanceLabel}
               aria-label={appearanceLabel}
               aria-expanded={themeMenuOpen}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--kj-border)] bg-[var(--kj-soft)] px-2.5 text-xs font-semibold text-[var(--kj-ink)] hover:border-[var(--kj-green)] transition-colors cursor-pointer"
+              className="inline-flex h-8 sm:h-9 items-center gap-1 sm:gap-1.5 rounded-full border border-[var(--kj-border)] bg-[var(--kj-soft)] px-2 sm:px-2.5 text-xs font-semibold text-[var(--kj-ink)] hover:border-[var(--kj-green)] transition-colors cursor-pointer"
             >
               <span
                 className="h-3.5 w-3.5 rounded-full border border-white/80 shadow-xs shrink-0"
@@ -355,7 +355,7 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
               <div
                 role="radiogroup"
                 aria-label={appearanceLabel}
-                className="absolute end-0 mt-2 w-60 rounded-[14px] border border-[var(--kj-border-strong)] bg-[var(--kj-card)] p-1.5 shadow-xl"
+                className="absolute end-0 mt-2 w-60 max-w-[calc(100vw-1.5rem)] rounded-[14px] border border-[var(--kj-border-strong)] bg-[var(--kj-card)] p-1.5 shadow-xl"
               >
                 <div className="flex items-center justify-between px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--kj-muted)]">
                   <span>{appearanceLabel}</span>
@@ -442,10 +442,10 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
                   setExploreMenuOpen(false);
                 }}
                 aria-expanded={accountMenuOpen}
-                className="rounded-[10px]"
+                className="rounded-[10px] max-sm:!h-8 max-sm:!px-2"
               >
                 <UserIcon className="h-4 w-4 text-[var(--kj-green)]" />
-                <span className="max-w-[96px] truncate">
+                <span className="hidden sm:inline max-w-[96px] truncate">
                   {profile?.displayName || firebaseUser.displayName || firebaseUser.email?.split('@')[0]}
                 </span>
                 {unreadNotifs > 0 && (
@@ -456,7 +456,7 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
               </Button>
 
               {accountMenuOpen && (
-                <div className="absolute end-0 mt-2 w-60 rounded-[14px] border border-[var(--kj-border-strong)] bg-[var(--kj-card)] p-3 shadow-xl">
+                <div className="absolute end-0 mt-2 w-60 max-w-[calc(100vw-1.5rem)] rounded-[14px] border border-[var(--kj-border-strong)] bg-[var(--kj-card)] p-3 shadow-xl">
                   <div className="border-b border-[var(--kj-border)] pb-2.5">
                     <p className="truncate text-sm font-bold text-[var(--kj-ink)]">
                       {profile?.displayName || firebaseUser.displayName || 'Learner'}
@@ -526,11 +526,11 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
-                className="hidden sm:inline-flex px-2.5 py-2 text-[13.5px] font-semibold text-[var(--kj-ink)] hover:text-[var(--kj-green)] transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex px-2.5 py-2 text-[13.5px] font-semibold text-[var(--kj-ink)] hover:text-[var(--kj-green)] transition-colors whitespace-nowrap cursor-pointer"
               >
                 {t.nav.signIn}
               </button>
@@ -553,7 +553,7 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
             type="button"
             onClick={() => setMobileMenuOpen((o) => !o)}
             aria-label="Toggle navigation menu"
-            className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--kj-border)] text-[var(--kj-ink)] lg:hidden hover:bg-[var(--kj-soft)] cursor-pointer"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-[10px] border border-[var(--kj-border)] text-[var(--kj-ink)] lg:hidden hover:bg-[var(--kj-soft)] cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -566,6 +566,32 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
           aria-label="Mobile navigation"
           className="border-t border-[var(--kj-border)] bg-[var(--kj-soft)] px-4 py-3 lg:hidden"
         >
+          {!firebaseUser && (
+            <div className="mb-2.5 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleNav('academy')}
+                className="flex-1 rounded-[10px] bg-[var(--kj-green)] px-3 py-2.5 text-center text-xs font-bold text-[var(--kj-btn-primary-ink)] cursor-pointer"
+              >
+                {pickLoc(locale, {
+                  ckb: 'دەستپێبکە',
+                  kmr: 'دەستپێبکە',
+                  ar: 'ابدأ الآن',
+                  en: 'Get started',
+                })}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setAuthModalOpen(true);
+                }}
+                className="flex-1 rounded-[10px] border border-[var(--kj-green)] bg-[var(--kj-card)] px-3 py-2.5 text-center text-xs font-bold text-[var(--kj-green)] cursor-pointer"
+              >
+                {t.nav.signIn}
+              </button>
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-2">
             {[
               { id: 'home' as ActiveView, label: t.nav.home || 'Home' },

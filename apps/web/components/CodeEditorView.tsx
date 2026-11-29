@@ -246,7 +246,7 @@ export const CodeEditorView: React.FC = () => {
           onChange={(e) => setSnippetTitle(e.target.value)}
           placeholder={t.editor.snippetTitlePlaceholder}
           maxLength={120}
-          className="min-w-[220px] flex-1 rounded-[6px] border border-[var(--kj-border-strong)] bg-[var(--kj-paper)] px-3.5 py-2 text-sm text-[var(--kj-ink)] placeholder:text-[var(--kj-muted)] focus:border-[var(--kj-green)] focus:outline-none"
+          className="w-full min-w-0 sm:min-w-[220px] flex-1 rounded-[6px] border border-[var(--kj-border-strong)] bg-[var(--kj-paper)] px-3.5 py-2 text-sm text-[var(--kj-ink)] placeholder:text-[var(--kj-muted)] focus:border-[var(--kj-green)] focus:outline-none"
         />
         <Button variant="violet" size="sm" disabled={saving} onClick={() => void handleSaveSnippet()}>
           <Save className="h-3.5 w-3.5" />
@@ -344,7 +344,7 @@ export const CodeEditorView: React.FC = () => {
       )}
 
       {/* Playground Shell matching dist.zip .play-shell */}
-      <div className={`kj-code-window flex flex-col ${fullscreen ? 'min-h-0 flex-1' : 'h-[580px]'}`}>
+      <div className={`kj-code-window flex flex-col ${fullscreen ? 'min-h-0 flex-1' : 'min-h-[600px] lg:h-[580px]'}`}>
         <div className="kj-code-bar flex flex-wrap items-center justify-between border-b border-[var(--kj-code-border)]">
           <div className="flex items-center" role="tablist">
             {(['html', 'css', 'js'] as CodeTab[]).map((tab) => {
@@ -356,7 +356,7 @@ export const CodeEditorView: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-5 py-3.5 font-mono text-xs font-semibold uppercase transition-colors cursor-pointer ${
+                  className={`px-3.5 sm:px-5 py-3 sm:py-3.5 font-mono text-xs font-semibold uppercase transition-colors cursor-pointer ${
                     active
                       ? 'bg-[var(--kj-code-bg)] text-white shadow-[inset_0_2px_0_var(--kj-emerald)]'
                       : 'text-[#a9baae] hover:bg-[#2a3546] hover:text-white'
@@ -383,7 +383,7 @@ export const CodeEditorView: React.FC = () => {
 
         {/* Split Editor & Sandboxed Live Preview */}
         <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-2">
-          <div className="flex min-h-[260px] flex-col border-b border-[var(--kj-code-border)] lg:border-b-0 lg:border-e">
+          <div className="flex min-h-[260px] min-w-0 flex-col border-b border-[var(--kj-code-border)] lg:border-b-0 lg:border-e">
             <div className="flex items-center justify-between border-b border-[var(--kj-code-border)] px-4 py-2 font-mono text-[10px] tracking-widest text-[#8fa297]">
               <span>EDITOR</span>
               <span>LTR</span>
@@ -391,7 +391,7 @@ export const CodeEditorView: React.FC = () => {
             <div ref={editorHostRef} dir="ltr" className="min-h-0 flex-1 overflow-hidden" />
           </div>
 
-          <div className="flex min-h-[260px] flex-col bg-white">
+          <div className="flex min-h-[260px] min-w-0 flex-col bg-white">
             <div className="flex items-center justify-between border-b border-[var(--kj-code-border)] bg-[var(--kj-code-bg)] px-4 py-2 font-mono text-[10px] tracking-widest text-[#8fa297]">
               <span>{t.editor.livePreview}</span>
               <span className="inline-flex items-center gap-1.5 text-[var(--kj-emerald)]">

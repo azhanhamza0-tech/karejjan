@@ -57,7 +57,7 @@ const VIEW_METADATA: Record<
     icon: BookOpen,
   },
   videos: {
-    names: { ckb: 'وانە ڤیدیۆییەکان (Mux)', kmr: 'وانەیێن ڤیدیۆ (Mux)', ar: 'دروس الفيديو (Mux)', en: 'Video Lessons' },
+    names: { ckb: 'وانە ڤیدیۆییەکان', kmr: 'وانەیێن ڤیدیۆ', ar: 'دروس الفيديو', en: 'Video Lessons' },
     icon: Film,
   },
   editor: {
@@ -245,9 +245,9 @@ export const MaintenanceView: React.FC<MaintenanceViewProps> = ({
           <div
             aria-hidden="true"
             dir="ltr"
-            className="order-1 lg:order-2 relative flex h-[380px] sm:h-[480px] lg:h-[540px] items-center justify-center overflow-hidden"
+            className="order-1 lg:order-2 relative flex h-[300px] w-full min-w-0 sm:h-[430px] lg:h-[540px] items-center justify-center overflow-hidden"
           >
-            <div className="relative flex h-[480px] w-[540px] shrink-0 items-center justify-center scale-[0.7] sm:scale-[0.9] lg:scale-100">
+            <div className="relative flex h-[480px] w-[540px] shrink-0 items-center justify-center scale-[0.58] sm:scale-[0.88] lg:scale-100">
               {/* Outer Orbit */}
               <div className="absolute h-[466px] w-[466px] rounded-full border border-[var(--kj-border)]" />
               {/* Middle Orbit */}

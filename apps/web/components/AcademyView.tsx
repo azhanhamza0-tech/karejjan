@@ -513,7 +513,7 @@ export const AcademyView: React.FC = () => {
         {/* Left Course Sidebar */}
         <aside
           aria-label={t.academy.coursesLabel}
-          className="border-b border-[var(--kj-border)] bg-[var(--kj-card)] p-6 text-start lg:border-b-0 lg:border-e lg:px-6 lg:py-8"
+          className="min-w-0 border-b border-[var(--kj-border)] bg-[var(--kj-card)] p-4 sm:p-6 text-start lg:border-b-0 lg:border-e lg:px-6 lg:py-8"
         >
           <p className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[var(--kj-green)]">
             {isRtl ? `${copy.courseSuffix} ${selectedTrack.toUpperCase()}` : `${selectedTrack.toUpperCase()} ${copy.courseSuffix}`}
@@ -972,7 +972,7 @@ export const AcademyView: React.FC = () => {
                   {selectedTrack.toUpperCase()}
                   {currentChapter ? ` / ${cleanTitle(currentChapter.titles[locale] || currentChapter.titles.en)}` : ''}
                 </p>
-                <h1 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] text-[var(--kj-ink)] sm:text-[38px] leading-[1.15]">
+                <h1 className="mt-3 text-2xl font-extrabold tracking-[-0.04em] text-[var(--kj-ink)] sm:text-[38px] leading-[1.2]">
                   {cleanTitle(content.title)}
                 </h1>
                 <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-[var(--kj-muted)]">
@@ -1001,10 +1001,10 @@ export const AcademyView: React.FC = () => {
               {/* Lesson 2-Column Editorial Grid */}
               <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,724px)_256px] xl:items-start">
                 {/* Main Editorial Article */}
-                <article className="rounded-[16px] border border-[var(--kj-border)] bg-[var(--kj-card)] p-6 sm:p-8 text-start">
+                <article className="min-w-0 w-full rounded-[16px] border border-[var(--kj-border)] bg-[var(--kj-card)] p-4 sm:p-8 text-start">
                   {/* Section 1: Welcome / Intro + Objective Box */}
-                  <section id="welcome">
-                    <h2 className="text-[22px] font-extrabold tracking-[-0.025em] text-[var(--kj-ink)]">
+                  <section id="welcome" className="min-w-0">
+                    <h2 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.025em] text-[var(--kj-ink)]">
                       {t.academy.intro}
                     </h2>
                     <p className="mt-3 text-[14.5px] leading-[1.78] text-[var(--kj-muted-2)] whitespace-pre-line">
@@ -1012,9 +1012,9 @@ export const AcademyView: React.FC = () => {
                     </p>
 
                     {content.objectives.length > 0 && (
-                      <div className="mt-7 flex gap-4 rounded-[12px] bg-[var(--kj-soft)] p-5">
+                      <div className="mt-7 flex gap-3 sm:gap-4 rounded-[12px] bg-[var(--kj-soft)] p-4 sm:p-5">
                         <span className="text-xl leading-none text-[var(--kj-green)] shrink-0">✦</span>
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <strong className="block text-[10px] font-extrabold uppercase tracking-[0.06em] text-[var(--kj-green)]">
                             {copy.whatYouLearn}
                           </strong>
@@ -1048,7 +1048,7 @@ export const AcademyView: React.FC = () => {
                         {content.syntaxNotes}
                       </p>
                     )}
-                    <div className="mt-4 rounded-[12px] border border-[var(--kj-code-surface-border)] bg-[var(--kj-code-surface)] p-5">
+                    <div className="mt-4 max-w-full overflow-hidden rounded-[12px] border border-[var(--kj-code-surface-border)] bg-[var(--kj-code-surface)] p-4 sm:p-5">
                       <div className="flex items-center justify-between border-b border-[var(--kj-border)] pb-3.5 text-[11px] text-[var(--kj-muted)]">
                         <strong className="font-extrabold uppercase tracking-[0.06em] text-[var(--kj-green)]">
                           {copy.syntaxTag}
@@ -1090,7 +1090,7 @@ export const AcademyView: React.FC = () => {
                     )
                       .filter((b) => b.code.trim().length > 0)
                       .map((block) => (
-                        <div key={block.key} className="rounded-[12px] border border-[var(--kj-code-surface-border)] bg-[var(--kj-code-surface)] p-5">
+                        <div key={block.key} className="max-w-full overflow-hidden rounded-[12px] border border-[var(--kj-code-surface-border)] bg-[var(--kj-code-surface)] p-4 sm:p-5">
                           <div className="flex items-center justify-between border-b border-[var(--kj-border)] pb-3.5 text-[11px] text-[var(--kj-muted)]">
                             <strong className="font-extrabold uppercase tracking-[0.06em] text-[var(--kj-green)]">
                               {copy.exampleTag} · {block.label}

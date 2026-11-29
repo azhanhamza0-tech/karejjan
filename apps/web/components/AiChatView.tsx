@@ -299,7 +299,7 @@ export const AiChatView: React.FC = () => {
         ) : (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {/* Chat History Rail */}
-            <aside className="lg:col-span-3">
+            <aside className="min-w-0 lg:col-span-3">
               <div className="rounded-[9px] border border-[var(--kj-border)] bg-[var(--kj-soft)] p-3">
                 <div className="space-y-1">
                   {threads.length === 0 ? (
@@ -378,8 +378,8 @@ export const AiChatView: React.FC = () => {
             </aside>
 
             {/* Main Conversation Panel */}
-            <Surface className="flex min-h-[540px] flex-col lg:col-span-9">
-              <div className="flex-1 space-y-4 overflow-y-auto p-5">
+            <Surface className="flex min-h-[460px] sm:min-h-[540px] min-w-0 flex-col lg:col-span-9">
+              <div className="flex-1 space-y-4 overflow-y-auto p-3.5 sm:p-5">
                 {messages.length === 0 ? (
                   <div className="py-8 text-start">
                     <p className="mb-5 max-w-xl text-sm text-[var(--kj-muted-2)]">
@@ -476,7 +476,7 @@ export const AiChatView: React.FC = () => {
                     }
                   }}
                   placeholder={t.ai.placeholder}
-                  className="flex-1 resize-none rounded-[6px] border border-[var(--kj-border-strong)] bg-[var(--kj-paper)] px-3.5 py-2.5 text-sm text-[var(--kj-ink)] placeholder:text-[var(--kj-muted)] focus:border-[var(--kj-green)] focus:outline-none"
+                  className="min-w-0 flex-1 resize-none rounded-[6px] border border-[var(--kj-border-strong)] bg-[var(--kj-paper)] px-3.5 py-2.5 text-sm text-[var(--kj-ink)] placeholder:text-[var(--kj-muted)] focus:border-[var(--kj-green)] focus:outline-none"
                 />
                 <Button type="submit" disabled={sending || !input.trim()}>
                   <Send className="h-4 w-4" />

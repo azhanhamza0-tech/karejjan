@@ -1055,7 +1055,7 @@ export const AdminView: React.FC = () => {
   const tabs: { id: AdminTab; label: string; visible: boolean }[] = [
     { id: 'lessons', label: t.admin.lessonsTab, visible: isStaff },
     { id: 'courses', label: locale === 'ckb' ? 'کەتەگۆری و کۆرسەکان' : locale === 'kmr' ? 'کەتەگۆری و کۆرس' : locale === 'ar' ? 'التصنيفات والدورات' : 'Categories & Courses', visible: isStaff },
-    { id: 'videos', label: locale === 'ckb' ? '🎬 وانە ڤیدیۆکان (Mux)' : locale === 'kmr' ? '🎬 وانەیێن ڤیدیۆ (Mux)' : locale === 'ar' ? '🎬 دروس الفيديو (Mux)' : '🎬 Video Lessons (Mux)', visible: isPaymentAdmin },
+    { id: 'videos', label: locale === 'ckb' ? '🎬 وانە ڤیدیۆکان' : locale === 'kmr' ? '🎬 وانەیێن ڤیدیۆ' : locale === 'ar' ? '🎬 دروس الفيديو' : '🎬 Video Lessons', visible: isPaymentAdmin },
     { id: 'challenge', label: locale === 'ckb' ? '⚡ پرسیاری ڕۆژ' : locale === 'kmr' ? '⚡ پرسیارا ڕۆژێ' : locale === 'ar' ? '⚡ تحدي اليوم' : '⚡ Daily Challenge', visible: isStaff },
     { id: 'studio', label: t.admin.studioTab, visible: isStaff },
     { id: 'discovery', label: DISCOVERY_COPY[locale].admin.tabLabel, visible: isStaff },
@@ -1620,7 +1620,7 @@ export const AdminView: React.FC = () => {
                 value={paymentSearch}
                 onChange={(e) => setPaymentSearch(e.target.value)}
                 placeholder="Search by user email or reference..."
-                className="w-64 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs dark:border-[#344154] dark:bg-[#10141c]"
+                className="w-full sm:w-64 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs dark:border-[#344154] dark:bg-[#10141c]"
               />
             </div>
 

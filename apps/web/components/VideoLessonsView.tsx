@@ -114,7 +114,7 @@ interface VideoUiStrings {
 
 const VIDEO_UI: Record<Locale, VideoUiStrings> = {
   ckb: {
-    eyebrow: 'ئەکادیمیای ڤیدیۆ · MUX HD',
+    eyebrow: 'ئەکادیمیای ڤیدیۆ · FULL HD',
     heading: 'وانە ڤیدیۆییەکان',
     sub: 'فێربە بە شێوەی کرداری لە ڕێگەی پەخشێکی خێرا و پاک بە ڤیدیۆی کوالێتی بەرز و لیستە ڕێکخراوەکان.',
     allTracks: 'هەموو بەشەکان',
@@ -144,13 +144,13 @@ const VIDEO_UI: Record<Locale, VideoUiStrings> = {
     upgradePro: 'بەرزکردنەوە بۆ Pro',
     emptyTitle: 'هێشتا هیچ وانەیەکی ڤیدیۆیی بڵاونەکراوەتەوە',
     emptyDesc: 'لە ئێستادا بەپێی ئەم فلتەرە هیچ ڤیدیۆیەک نییە، یان بەم زووانە وانەی نوێ زیاد دەکرێت.',
-    emptyAdminCta: 'زیادکردنی یەکەم ڤیدیۆ لە Mux »',
+    emptyAdminCta: 'زیادکردنی یەکەم وانەی ڤیدیۆ »',
     draftBadge: 'ڕەشنووس (تەنها ئەدمین دەیبینێت)',
-    hdStreamTag: 'MUX ADAPTIVE HD',
+    hdStreamTag: 'ADAPTIVE HD STREAM',
     episodeWord: 'وانەی',
   },
   kmr: {
-    eyebrow: 'ئەکادیمییا ڤیدیۆیێ · MUX HD',
+    eyebrow: 'ئەکادیمییا ڤیدیۆیێ · FULL HD',
     heading: 'وانەیێن ڤیدیۆیی',
     sub: 'ب رێکا پەخشەکێ بلەز و پاقژ دگەل ڤیدیۆیێن ب کوالێتییا بلند فێرببە.',
     allTracks: 'هەمی بەش',
@@ -180,13 +180,13 @@ const VIDEO_UI: Record<Locale, VideoUiStrings> = {
     upgradePro: 'بلندکرن بۆ Pro',
     emptyTitle: 'هێشتا چ وانەیێن ڤیدیۆیی بەردەست نینن',
     emptyDesc: 'ل دویڤ ڤی فلتەری چ ڤیدیۆ نەهاتنە دیتن، یان دێ د نێزیک دا هێنە زێدەکرن.',
-    emptyAdminCta: 'زێدەکرنا ئێکەم ڤیدیۆ ژ Mux »',
+    emptyAdminCta: 'زێدەکرنا ئێکەم وانەیا ڤیدیۆ »',
     draftBadge: 'ڕەشنڤیس (ب تنێ ئەدمین دبینیت)',
-    hdStreamTag: 'MUX ADAPTIVE HD',
+    hdStreamTag: 'ADAPTIVE HD STREAM',
     episodeWord: 'وانە',
   },
   ar: {
-    eyebrow: 'أكاديمية الفيديو · MUX HD',
+    eyebrow: 'أكاديمية الفيديو · FULL HD',
     heading: 'دروس الفيديو التفاعلية',
     sub: 'تعلّم عملياً عبر بث فائق الجودة مع قوائم تشغيل منظمة وملاحظات تطبيقية.',
     allTracks: 'كل المسارات',
@@ -216,13 +216,13 @@ const VIDEO_UI: Record<Locale, VideoUiStrings> = {
     upgradePro: 'الترقية إلى Pro',
     emptyTitle: 'لا توجد دروس فيديو منشورة بعد',
     emptyDesc: 'لم يتم العثور على دروس مطابقة للفلاتر الحالية، أو سيتم نشر دروس جديدة قريباً.',
-    emptyAdminCta: 'إضافة أول فيديو عبر Mux »',
+    emptyAdminCta: 'إضافة أول درس فيديو »',
     draftBadge: 'مسودة (مرئية للإدارة فقط)',
-    hdStreamTag: 'MUX ADAPTIVE HD',
+    hdStreamTag: 'ADAPTIVE HD STREAM',
     episodeWord: 'درس',
   },
   en: {
-    eyebrow: 'VIDEO ACADEMY · MUX HD STREAM',
+    eyebrow: 'VIDEO ACADEMY · FULL HD STREAM',
     heading: 'Video Lessons',
     sub: 'Watch structured coding tutorials, project builds, and workshops in an adaptive cinema frame.',
     allTracks: 'All Tracks',
@@ -252,9 +252,9 @@ const VIDEO_UI: Record<Locale, VideoUiStrings> = {
     upgradePro: 'Upgrade to Pro',
     emptyTitle: 'No video lessons available yet',
     emptyDesc: 'No published videos match your selected filters right now, or new lessons are being prepared.',
-    emptyAdminCta: 'Add First Mux Video »',
+    emptyAdminCta: 'Add First Video Lesson »',
     draftBadge: 'Draft (Admin Only)',
-    hdStreamTag: 'MUX ADAPTIVE HD',
+    hdStreamTag: 'ADAPTIVE HD STREAM',
     episodeWord: 'Ep.',
   },
 };
@@ -619,11 +619,11 @@ export const VideoLessonsView: React.FC = () => {
           </Surface>
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Primary Mux Theater Player & Lesson Metadata */}
-            <div className={theaterMode ? 'lg:col-span-12 space-y-5' : 'lg:col-span-8 space-y-5'}>
+            {/* Primary Video Theater Player & Lesson Metadata */}
+            <div className={theaterMode ? 'min-w-0 lg:col-span-12 space-y-5' : 'min-w-0 lg:col-span-8 space-y-5'}>
               {/* Premium Cinema Bezel Container */}
               <div
-                className="overflow-hidden rounded-[22px] border border-[var(--kj-band-border)] bg-[var(--kj-band-bg)] p-2.5 sm:p-4 text-white"
+                className="overflow-hidden rounded-[18px] sm:rounded-[22px] border border-[var(--kj-band-border)] bg-[var(--kj-band-bg)] p-2.5 sm:p-4 text-white"
                 style={{
                   boxShadow: `0 26px 65px -24px rgba(${themeDef.glowRgb}, 0.35), 0 18px 40px -20px rgba(0, 0, 0, 0.55)`,
                 }}
@@ -725,7 +725,7 @@ export const VideoLessonsView: React.FC = () => {
               </div>
 
               {/* Active Video Details & Interactive Actions */}
-              <Surface className="p-6 text-start">
+              <Surface className="p-4 sm:p-6 text-start">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="space-y-2 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
@@ -892,8 +892,8 @@ export const VideoLessonsView: React.FC = () => {
             </div>
 
             {/* Right Sidebar Playlist / Grid */}
-            <aside className={theaterMode ? 'lg:col-span-12' : 'lg:col-span-4'}>
-              <Surface className="p-4 text-start">
+            <aside className={theaterMode ? 'min-w-0 lg:col-span-12' : 'min-w-0 lg:col-span-4'}>
+              <Surface className="p-3.5 sm:p-4 text-start">
                 <div className="mb-3 flex items-center justify-between gap-2 border-b border-[var(--kj-border)] pb-3">
                   <div className="flex items-center gap-2">
                     <ListVideo className="h-4 w-4 text-[var(--kj-green)]" />
@@ -927,7 +927,7 @@ export const VideoLessonsView: React.FC = () => {
                             : 'border-[var(--kj-border)] bg-[var(--kj-paper)] hover:border-[var(--kj-green)]'
                         }`}
                       >
-                        <div className="relative h-[64px] w-[108px] shrink-0 overflow-hidden rounded-[8px] bg-black">
+                        <div className="relative h-[56px] w-[96px] sm:h-[64px] sm:w-[108px] shrink-0 overflow-hidden rounded-[8px] bg-black">
                           <VideoThumbnail
                             playbackId={vid.muxPlaybackId}
                             posterTimeSec={vid.posterTimeSec}

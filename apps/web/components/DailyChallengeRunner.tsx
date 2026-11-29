@@ -345,8 +345,8 @@ export const DailyChallengeRunner: React.FC = () => {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column: Problem & Code Editor */}
-          <div className="space-y-6 lg:col-span-8">
-            <Surface className="p-6 text-start">
+          <div className="min-w-0 space-y-6 lg:col-span-8">
+            <Surface className="p-4 sm:p-6 text-start">
               <h2 className="flex items-center gap-2 text-base font-bold text-[var(--kj-ink)]">
                 <span>🎯</span>
                 <span>
@@ -643,8 +643,8 @@ export const DailyChallengeRunner: React.FC = () => {
           </div>
 
           {/* Right Column: Champions Leaderboard */}
-          <div className="space-y-6 lg:col-span-4">
-            <Surface className="p-6 text-start">
+          <div className="min-w-0 space-y-6 lg:col-span-4">
+            <Surface className="p-4 sm:p-6 text-start">
               <div className="flex items-center justify-between border-b border-[var(--kj-border)] pb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="kj-course-icon flex h-9 w-9 items-center justify-center">

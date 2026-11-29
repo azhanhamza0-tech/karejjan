@@ -342,7 +342,7 @@ export const PracticeView: React.FC = () => {
             ))}
           </div>
 
-          <div className="relative min-w-[220px]">
+          <div className="relative w-full sm:min-w-[220px] sm:w-auto">
             <input
               type="text"
               value={searchQuery}

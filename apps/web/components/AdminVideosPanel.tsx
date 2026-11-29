@@ -132,7 +132,7 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
             ckb: 'ئەم بەشە تەنها بۆ Admin و Super Admin کراوەیە.',
             kmr: 'ئەڤ بەشە ب تنێ بۆ Admin و Super Admin ڤەکرییە.',
             ar: 'هذه الصلاحية محصورة بحسابات Admin و Super Admin.',
-            en: 'Creating, editing, and deleting Mux video lessons is restricted to Admin accounts.',
+            en: 'Creating, editing, and deleting video lessons is restricted to Admin accounts.',
           })}
         </p>
       </Surface>
@@ -201,10 +201,10 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
       onBanner(
         'err',
         pickLoc(locale, {
-          ckb: 'تکایە Mux Playback IDـی دروست دابنێ.',
-          kmr: 'هیڤیە Mux Playback ID یێ دروست بنڤیسە.',
-          ar: 'يرجى إدخال Mux Playback ID صحيح.',
-          en: 'Please enter a valid Mux Playback ID or Mux URL.',
+          ckb: 'تکایە کۆدی پەخشی ڤیدیۆ (Playback ID)ـی دروست دابنێ.',
+          kmr: 'هیڤیە کۆدێ پەخشێ (Playback ID) یێ دروست بنڤیسە.',
+          ar: 'يرجى إدخال معرف تشغيل الفيديو (Playback ID) الصحيح.',
+          en: 'Please enter a valid Video Playback ID or stream URL.',
         })
       );
       return;
@@ -265,7 +265,7 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
         editingId ? 'update_video_lesson' : 'create_video_lesson',
         'video_lessons',
         res.video.id,
-        `Mux Playback ID: ${res.video.muxPlaybackId}`,
+        `Playback ID: ${res.video.muxPlaybackId}`,
         undefined,
         { title: res.video.title, track: res.video.track, lessonLanguage: res.video.lessonLanguage, published: res.video.published }
       );
@@ -291,7 +291,7 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
     setDeletingId(v.id);
     try {
       await deleteVideoLesson(v.id);
-      await onAudit('delete_video_lesson', 'video_lessons', v.id, `Removed Mux video "${v.title}" (${v.muxPlaybackId})`);
+      await onAudit('delete_video_lesson', 'video_lessons', v.id, `Removed video "${v.title}" (${v.muxPlaybackId})`);
       setConfirmDeleteId(null);
       if (editingId === v.id) resetForm();
       onBanner(
@@ -326,15 +326,15 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      {/* Left Form: Add / Edit Mux Video Lesson (Admin Only) */}
-      <Surface className="p-6 lg:col-span-5 text-start">
+      {/* Left Form: Add / Edit Video Lesson (Admin Only) */}
+      <Surface className="min-w-0 p-4 sm:p-6 lg:col-span-5 text-start">
         <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--kj-border)] pb-3">
           <div className="flex items-center gap-2">
             <Video className="h-5 w-5 text-[var(--kj-green)]" />
             <h2 className="text-base font-extrabold text-[var(--kj-ink)]">
               {editingId
-                ? pickLoc(locale, { ckb: 'دەستکاریکردنی وانەی ڤیدیۆ', kmr: 'گوهۆڕینا وانەیا ڤیدیۆ', ar: 'تعديل درس الفيديو', en: 'Edit Mux Video Lesson' })
-                : pickLoc(locale, { ckb: 'زیادکردنی وانەی ڤیدیۆ (Mux)', kmr: 'زێدەکرنا وانەیا ڤیدیۆ (Mux)', ar: 'إضافة درس فيديو جديد (Mux)', en: 'Add Mux Video Lesson' })}
+                ? pickLoc(locale, { ckb: 'دەستکاریکردنی وانەی ڤیدیۆ', kmr: 'گوهۆڕینا وانەیا ڤیدیۆ', ar: 'تعديل درس الفيديو', en: 'Edit Video Lesson' })
+                : pickLoc(locale, { ckb: 'زیادکردنی وانەی ڤیدیۆ', kmr: 'زێدەکرنا وانەیا ڤیدیۆ', ar: 'إضافة درس فيديو جديد', en: 'Add Video Lesson' })}
             </h2>
           </div>
           {editingId && (
@@ -350,11 +350,11 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
         </div>
 
         <form onSubmit={handleSave} className="space-y-4">
-          {/* Mux Playback ID + Live Preview Toggle */}
+          {/* Playback ID + Live Preview Toggle */}
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <label className="text-xs font-bold text-[var(--kj-ink)]">
-                Mux Playback ID *
+                Video Playback ID *
               </label>
               {extractedPlaybackId && (
                 <button
@@ -363,7 +363,7 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
                   className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--kj-green)] hover:underline cursor-pointer"
                 >
                   <Play className="h-3 w-3" />
-                  <span>{showMuxPreview ? 'Hide Player' : 'Test Mux Stream'}</span>
+                  <span>{showMuxPreview ? 'Hide Player' : 'Test Video Stream'}</span>
                 </button>
               )}
             </div>
@@ -373,14 +373,14 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
               dir="ltr"
               value={muxInput}
               onChange={(e) => setMuxInput(e.target.value)}
-              placeholder="e.g. DS00Spx1CV902MCtPj5WknGlR102V5HFkDe or https://player.mux.com/..."
+              placeholder="Paste Playback ID or stream link..."
               className="w-full rounded-lg border border-[var(--kj-border-strong)] bg-[var(--kj-paper)] px-3 py-2 font-mono text-xs text-[var(--kj-ink)] placeholder:text-[var(--kj-muted)] focus:border-[var(--kj-green)] focus:outline-none"
             />
             {muxInput.trim() && (
               <p className={`mt-1 font-mono text-[11px] ${extractedPlaybackId ? 'text-[var(--kj-green)]' : 'text-red-500'}`}>
                 {extractedPlaybackId
                   ? `✓ Playback ID: ${extractedPlaybackId}`
-                  : 'Invalid Mux Playback ID format (paste raw ID or player.mux.com / stream.mux.com URL)'}
+                  : 'Invalid Video Playback ID format (paste valid stream ID or URL)'}
               </p>
             )}
 
@@ -388,10 +388,10 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
               <div className="mt-2.5 overflow-hidden rounded-xl border border-[var(--kj-border)] bg-black">
                 <iframe
                   src={buildMuxEmbedUrl(extractedPlaybackId, {
-                    title: title || 'Mux Preview',
+                    title: title || 'Video Preview',
                     posterTimeSec: posterTimeSec ? Number(posterTimeSec) : undefined,
                   })}
-                  title="Admin Mux Preview"
+                  title="Admin Video Preview"
                   className="aspect-video w-full border-0"
                   allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
                   allowFullScreen
@@ -741,13 +741,13 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
       </Surface>
 
       {/* Right Library Table / Cards (Admin Manage + Delete + Live Preview) */}
-      <Surface className="p-6 lg:col-span-7 text-start">
+      <Surface className="min-w-0 p-4 sm:p-6 lg:col-span-7 text-start">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--kj-border)] pb-3">
           <div>
             <h2 className="flex items-center gap-2 text-base font-extrabold text-[var(--kj-ink)]">
               <Film className="h-5 w-5 text-[var(--kj-green)]" />
               <span>
-                {pickLoc(locale, { ckb: 'کتێبخانەی ڤیدیۆکان', kmr: 'پەرتووکخانا ڤیدیۆیان', ar: 'مكتبة دروس الفيديو', en: 'Mux Video Library' })}
+                {pickLoc(locale, { ckb: 'کتێبخانەی ڤیدیۆکان', kmr: 'پەرتووکخانا ڤیدیۆیان', ar: 'مكتبة دروس الفيديو', en: 'Video Library' })}
               </span>
               <span className="rounded-full bg-[var(--kj-badge-bg)] px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--kj-badge-ink)] tabular-nums">
                 {videoLessons.length}
@@ -797,14 +797,14 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
           <div className="rounded-2xl border border-dashed border-[var(--kj-border-strong)] bg-[var(--kj-soft)]/30 p-8 text-center">
             <Layers className="mx-auto mb-2 h-8 w-8 text-[var(--kj-muted)]" />
             <p className="text-sm font-bold text-[var(--kj-ink)]">
-              {pickLoc(locale, { ckb: 'هیچ وانەیەکی ڤیدیۆیی تۆمار نەکراوە', kmr: 'چ وانە نەهاتنە تۆمارکرن', ar: 'لا توجد دروس فيديو مضافة بعد', en: 'No Mux video lessons yet' })}
+              {pickLoc(locale, { ckb: 'هیچ وانەیەکی ڤیدیۆیی تۆمار نەکراوە', kmr: 'چ وانە نەهاتنە تۆمارکرن', ar: 'لا توجد دروس فيديو مضافة بعد', en: 'No video lessons yet' })}
             </p>
             <p className="mt-1 text-xs text-[var(--kj-muted)]">
               {pickLoc(locale, {
-                ckb: 'Playback IDـی Mux لە فۆڕمی لاوە بنووسە بۆ زیادکردنی یەکەم وانەی ڤیدیۆیی.',
-                kmr: 'Playback ID یێ Mux بنڤیسە بۆ زێدەکرنا ئێکەم ڤیدیۆ.',
-                ar: 'أدخل Mux Playback ID من النموذج الجانبي لنشر أول درس.',
-                en: 'Paste a Mux Playback ID in the form to publish your first lesson.',
+                ckb: 'Playback ID لە فۆڕمی لاوە بنووسە بۆ زیادکردنی یەکەم وانەی ڤیدیۆیی.',
+                kmr: 'Playback ID بنڤیسە بۆ زێدەکرنا ئێکەم ڤیدیۆ.',
+                ar: 'أدخل Playback ID من النموذج الجانبي لنشر أول درس.',
+                en: 'Paste a Video Playback ID in the form to publish your first lesson.',
               })}
             </p>
           </div>
@@ -871,7 +871,7 @@ export const AdminVideosPanel: React.FC<AdminVideosPanelProps> = ({ onAudit, onB
 
                       <h3 className="mt-1.5 text-sm font-extrabold text-[var(--kj-ink)]">{v.title}</h3>
                       <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--kj-muted)]" dir="ltr">
-                        Mux ID: {v.muxPlaybackId}
+                        Stream ID: {v.muxPlaybackId}
                       </p>
 
                       <div className="mt-3 flex flex-wrap items-center gap-2">

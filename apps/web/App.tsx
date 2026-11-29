@@ -127,13 +127,13 @@ const QuickSearchDialog: React.FC<{ open: boolean; onClose: () => void }> = ({ o
 
     if (
       q.includes('video') ||
-      q.includes('mux') ||
+      q.includes('hd') ||
       q.includes('ڤیدیۆ') ||
       q.includes('فيديو')
     ) {
       out.push({
         label: TAB_NAMES_LOC[locale].videos,
-        sub: 'Mux HD',
+        sub: 'HD Video',
         action: () => {
           setActiveView('videos');
           onClose();
@@ -374,12 +374,12 @@ const KarejanShell: React.FC = () => {
   const showMaintenance = !isStaff && activeView !== 'admin' && (isGlobalMaintenance || isCurrentViewLocked);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[var(--kj-paper)] text-[var(--kj-ink)]">
+    <div className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[var(--kj-paper)] text-[var(--kj-ink)]">
       <CursorGlow />
       {/* Staff Awareness Banner when maintenance is active */}
       {isStaff && (isGlobalMaintenance || (maintenance.lockedTabs && maintenance.lockedTabs.length > 0)) && (
         <div className="border-b border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-700 dark:text-amber-300">
-          <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1.5">
               <span>🛠️</span>
               <span>
@@ -429,7 +429,7 @@ const KarejanShell: React.FC = () => {
 
       <TopBar onOpenSearch={() => setSearchOpen(true)} />
 
-      <main className="flex-1">
+      <main className="min-w-0 w-full flex-1">
         {showMaintenance ? (
           <MaintenanceView
             view={activeView}

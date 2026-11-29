@@ -174,7 +174,7 @@ export const AppearanceView: React.FC = () => {
             onClick={handleToggleMenu}
             aria-expanded={menuOpen}
             aria-controls="karejan-theme-menu"
-            className="flex min-w-[240px] w-full sm:w-auto items-center justify-between gap-5 rounded-[14px] border border-[var(--kj-border)] bg-[var(--kj-card)] px-4 py-3 text-start text-[var(--kj-ink)] transition-colors hover:border-[var(--kj-green)] cursor-pointer"
+            className="flex w-full sm:w-auto sm:min-w-[240px] items-center justify-between gap-4 sm:gap-5 rounded-[14px] border border-[var(--kj-border)] bg-[var(--kj-card)] px-4 py-3 text-start text-[var(--kj-ink)] transition-colors hover:border-[var(--kj-green)] cursor-pointer"
           >
             <span className="flex items-center gap-3">
               <span
