@@ -24,6 +24,7 @@ import {
 import { auth, googleProvider } from '../lib/firebase';
 import { useApp } from '../context/AppContext';
 import type { Locale } from '../types/domain';
+import { KarejanMark } from './ui/KarejanMark';
 
 type AuthMode = 'login' | 'register' | 'reset';
 
@@ -272,7 +273,7 @@ export const AuthModal: React.FC = () => {
 
           <div className="relative z-10">
             <div className="mb-10 flex items-center gap-3">
-              <div className="kj-codenest-mark h-11 w-11 text-sm">&lt;/&gt;</div>
+              <KarejanMark size={44} surface="dark" />
               <div>
                 <p className="text-xl font-extrabold tracking-tight">kare<strong className="text-[var(--kj-band-accent)]">jan</strong></p>
                 <p className="text-[11px] font-medium text-[var(--kj-band-accent)]">CODING ACADEMY</p>
@@ -318,7 +319,7 @@ export const AuthModal: React.FC = () => {
           <div className="mx-auto w-full max-w-[430px]">
             <div className="mb-7 pe-10">
               <div className="mb-5 flex items-center gap-2 lg:hidden">
-                <div className="kj-codenest-mark">&lt;/&gt;</div>
+                <KarejanMark size={40} />
                 <span className="text-lg font-extrabold tracking-tight text-[var(--kj-ink)]">kare<strong className="text-[var(--kj-green)]">jan</strong></span>
               </div>
               <h1 id="auth-dialog-title" className="text-2xl font-black tracking-tight text-[var(--kj-ink)] sm:text-[30px]">

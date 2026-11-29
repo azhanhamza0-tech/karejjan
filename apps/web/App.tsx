@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { ErrorBoundary } from './components/ui/Primitives';
+import { KarejanMark } from './components/ui/KarejanMark';
 import { TopBar } from './components/TopBar';
 import { CursorGlow } from './components/CursorGlow';
 import { AuthModal } from './components/AuthModal';
@@ -466,7 +467,7 @@ const KarejanShell: React.FC = () => {
                 onClick={() => setActiveView('home')}
                 className="inline-flex items-center gap-2.5 cursor-pointer text-start"
               >
-                <span className="kj-codenest-mark" dir="ltr">&lt;/&gt;</span>
+                <KarejanMark size={40} surface="dark" />
                 <span dir="ltr" className="text-2xl font-extrabold tracking-[-0.04em] text-white">
                   kare<strong className="font-extrabold text-[var(--kj-footer-accent)]">jan</strong>
                 </span>

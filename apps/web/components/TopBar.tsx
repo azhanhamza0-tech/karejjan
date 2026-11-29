@@ -22,6 +22,7 @@ import { APPEARANCE_THEMES, getThemeDefinition } from '../data/themesCatalog';
 import { LOCALE_META, pickLoc } from '../i18n/translations';
 import type { ActiveView, Locale } from '../types/domain';
 import { Button } from './ui/Primitives';
+import { KarejanMark } from './ui/KarejanMark';
 
 const LOCALES: Locale[] = ['ckb', 'kmr', 'ar', 'en'];
 
@@ -142,7 +143,8 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
 
   return (
     <div ref={headerRef} className="sticky top-0 z-40 border-b border-[var(--kj-border)] bg-[var(--kj-card)]/95 backdrop-blur transition-colors duration-250">
-      <header className="mx-auto flex min-h-[72px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="kj-kurdish-topline w-full" aria-hidden="true" />
+      <header className="mx-auto flex min-h-[74px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
         {/* Zone 1: Brand Mark + karejan */}
         <button
           type="button"
@@ -150,9 +152,10 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
           className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer text-start group"
           aria-label="karejan Home"
         >
-          <span className="kj-codenest-mark shadow-xs transition-transform group-hover:scale-[1.03]" dir="ltr">
-            &lt;/&gt;
-          </span>
+          <KarejanMark
+            size={40}
+            className="transition-transform group-hover:scale-[1.04]"
+          />
           <span
             dir="ltr"
             className="text-[22px] font-extrabold tracking-[-0.04em] text-[var(--kj-ink)]"
