@@ -39,11 +39,11 @@ interface TrackCardInfo {
 
 const TONE_MAP: Record<PastelTone, string> = {
   green: 'cn-icon-green',
-  yellow: 'cn-icon-yellow',
-  purple: 'cn-icon-purple',
-  blue: 'cn-icon-blue',
-  peach: 'cn-icon-peach',
-  teal: 'cn-icon-teal',
+  yellow: 'cn-icon-green',
+  purple: 'cn-icon-green',
+  blue: 'cn-icon-green',
+  peach: 'cn-icon-green',
+  teal: 'cn-icon-green',
 };
 
 const FEATURED_TRACKS: TrackCardInfo[] = [
@@ -743,73 +743,78 @@ export const HomeView: React.FC = () => {
         </div>
       </nav>
 
-      {/* 1. Kurdish Heritage Main Hero (Ultra-clean, zero clutter) */}
+      {/* 1. Karejan's woven-code signature and learning entry point */}
       <section className="kj-hero-heritage">
-        <div className="relative mx-auto grid min-h-[460px] sm:min-h-[540px] max-w-[1200px] grid-cols-1 items-center gap-8 px-4 py-9 sm:px-6 sm:py-12 lg:grid-cols-[1fr_500px] lg:gap-16 lg:py-16">
-          {/* Copy Column */}
+        <div className="relative mx-auto grid min-h-[500px] max-w-[1200px] grid-cols-1 items-center gap-8 px-4 py-10 sm:min-h-[560px] sm:px-6 lg:grid-cols-[1fr_500px] lg:gap-16 lg:py-14">
           <div className="min-w-0 text-start">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/8 px-3.5 py-2 text-xs font-bold text-[var(--kj-band-accent)]">
               <span className="kj-kurdish-flag" role="img" aria-label="Kurdistan Flag" />
               <span>{copy.heroBadgeText}</span>
             </div>
 
-            <h1 className="mt-5 sm:mt-6 text-[30px] font-extrabold leading-[1.35] sm:leading-[1.42] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[58px]">
+            <h1 className="mt-5 text-[30px] font-extrabold leading-[1.4] tracking-[-0.03em] text-white sm:mt-6 sm:text-[46px] sm:leading-[1.45] lg:text-[54px]">
               {copy.heroTitle1}
               <br />
               <span className="text-[var(--kj-band-accent)]">{copy.heroTitle2}</span>
             </h1>
 
-            <p className="mt-3 max-w-[540px] text-[14.5px] leading-[1.9] text-[var(--kj-band-muted)] sm:text-[17px] sm:leading-[1.95]">
+            <p className="mt-3 max-w-[540px] text-[14.5px] leading-[1.9] text-[var(--kj-band-muted)] sm:text-[17px]">
               {copy.heroDesc}
             </p>
 
-            <p className="kj-tagline-bar mt-6 sm:mt-7 flex items-center gap-3 text-[12.5px] sm:text-[13px] font-medium text-[var(--kj-band-muted)]">
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
+              <button
+                type="button"
+                onClick={() => handleOpenCourse('html')}
+                className="kj-gold-btn inline-flex min-h-12 items-center gap-2 rounded-[10px] px-5 py-3 text-sm cursor-pointer"
+              >
+                <BookOpen className="h-4 w-4" />
+                <span>{copy.heroPrimaryCta}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveView('videos')}
+                className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-white/25 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 cursor-pointer"
+              >
+                <Film className="h-4 w-4" />
+                <span>{copy.heroSecondaryCta}</span>
+              </button>
+            </div>
+
+            <p className="kj-tagline-bar mt-6 flex items-center gap-3 text-[12.5px] font-medium text-[var(--kj-band-muted)] sm:mt-7 sm:text-[13px]">
               <span>{copy.heroTagline}</span>
             </p>
           </div>
 
-          {/* Visual Showcase Column (.visual + Orbit + ٢+٢=١ + hello-kurdistan.html) */}
-          <div dir="ltr" className="relative mx-auto w-full min-w-0 max-w-[500px] px-1 pt-9 pb-6 sm:px-7 sm:py-8">
-            <div className="kj-hero-orbit" aria-hidden="true" />
+          <div dir="ltr" className="mx-auto w-full min-w-0 max-w-[500px] px-1 py-3 sm:px-4 sm:py-5">
+            <div className="relative z-10 w-full overflow-hidden rounded-[20px] border border-[var(--kj-code-border)] bg-[var(--kj-code-bg)] text-[var(--kj-code-ink)] shadow-[0_24px_60px_rgba(0,15,9,0.4)]">
+              <div className="kj-hero-art relative overflow-hidden">
+                <img src="/karejan-weave.png" alt="" aria-hidden="true" className="h-[180px] w-full object-cover object-center sm:h-[205px]" />
+                <span className="absolute bottom-3.5 left-4 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 font-mono text-[10px] font-medium tracking-[0.12em] text-white/90">
+                  KAREJAN · CODE & CULTURE
+                </span>
+              </div>
 
-            {/* Top-Right Gold Equation Badge (٢+٢=١) */}
-            <div className="kj-equation-badge absolute end-1 sm:-end-2 top-0 z-20 rounded-[14px] sm:rounded-[15px] px-3.5 py-2 sm:px-5 sm:py-3.5 text-center font-extrabold">
-              <span className="block text-[16px] sm:text-[22px] tracking-[1px] leading-none">
-                {copy.equationValue}
-              </span>
-              <small
-                dir={locale === 'en' ? 'ltr' : 'rtl'}
-                className="mt-1 block text-[9.5px] font-bold tracking-normal"
-              >
-                {copy.equationSub}
-              </small>
-            </div>
-
-            {/* Code Window Frame */}
-            <div
-              aria-label="hello-kurdistan.html interactive code preview"
-              className="relative z-10 w-full max-w-full overflow-hidden rounded-[18px] border border-[var(--kj-code-surface-border)] bg-[var(--kj-code-surface)] text-[var(--kj-code-surface-ink)] shadow-[0_24px_60px_rgba(0,23,13,0.48)]"
-            >
-              <div className="flex items-center justify-between bg-[var(--kj-soft)] px-4 sm:px-5 py-3.5 sm:py-4 text-[11px] font-semibold text-[var(--kj-muted)]">
+              <div className="flex items-center justify-between border-b border-[var(--kj-code-border)] bg-[var(--kj-code-bar)] px-4 py-3 text-[11px] font-semibold text-[var(--kj-code-bar-ink)] sm:px-5">
                 <span className="tracking-[4px] opacity-80">●●●</span>
                 <span className="truncate font-mono">{copy.codeFilename}</span>
               </div>
 
-              <div className="w-full max-w-full overflow-x-auto px-4 py-5 sm:px-7 sm:py-6 font-mono text-[12px] sm:text-[13.5px] leading-[2.2] sm:leading-[2.25] whitespace-pre">
-                <div><span className="text-[var(--kj-muted)] me-3">01</span>&lt;!DOCTYPE html&gt;</div>
-                <div><span className="text-[var(--kj-muted)] me-3">02</span>&lt;html&gt;</div>
-                <div><span className="text-[var(--kj-muted)] me-3">03</span>  &lt;body&gt;</div>
+              <div className="w-full overflow-x-auto px-4 py-4 font-mono text-[12px] leading-[2.1] sm:px-6 sm:py-5 sm:text-[13px]">
+                <div><span className="me-3 text-[var(--kj-code-num)]">01</span>&lt;!DOCTYPE html&gt;</div>
+                <div><span className="me-3 text-[var(--kj-code-num)]">02</span>&lt;html&gt;</div>
+                <div><span className="me-3 text-[var(--kj-code-num)]">03</span>  &lt;body&gt;</div>
                 <div>
-                  <span className="text-[var(--kj-muted)] me-3">04</span>    &lt;h1&gt;
-                  <b className="font-semibold text-[#b66343] dark:text-[#f5b99d]">{copy.codeGreeting}</b>
+                  <span className="me-3 text-[var(--kj-code-num)]">04</span>    &lt;h1&gt;
+                  <b dir="rtl" lang="ckb" className="kj-code-rtl inline-block font-semibold text-[var(--kj-band-accent)]">{copy.codeGreeting}</b>
                   &lt;/h1&gt;
                 </div>
-                <div><span className="text-[var(--kj-muted)] me-3">05</span>    &lt;p&gt;{copy.codeSubTagline}&lt;/p&gt;</div>
-                <div><span className="text-[var(--kj-muted)] me-3">06</span>  &lt;/body&gt;</div>
-                <div><span className="text-[var(--kj-muted)] me-3">07</span>&lt;/html&gt;</div>
+                <div><span className="me-3 text-[var(--kj-code-num)]">05</span>    &lt;p&gt;{copy.codeSubTagline}&lt;/p&gt;</div>
+                <div><span className="me-3 text-[var(--kj-code-num)]">06</span>  &lt;/body&gt;</div>
+                <div><span className="me-3 text-[var(--kj-code-num)]">07</span>&lt;/html&gt;</div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 px-5 pb-6 sm:px-7 text-xs font-semibold">
+              <div className="flex flex-wrap items-center gap-4 border-t border-[var(--kj-code-border)] px-4 py-4 text-xs font-semibold sm:px-6">
                 <button
                   type="button"
                   onClick={handleHeroRunInLab}
@@ -818,14 +823,13 @@ export const HomeView: React.FC = () => {
                   <Play className="h-3.5 w-3.5 fill-current" />
                   <span>{copy.runCodeBtn}</span>
                 </button>
-                <span className="text-[var(--kj-muted)]">{copy.codeFooterNote}</span>
+                <span className="text-[var(--kj-code-bar-ink)]">{copy.codeFooterNote}</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Woven Cultural Ribbon Accent (.stripe) */}
       <div className="kj-woven-stripe w-full" aria-hidden="true" />
 
       {/* 2. 4-Column Boxed Benefits Bar matching .benefits */}
@@ -836,8 +840,8 @@ export const HomeView: React.FC = () => {
             onClick={() => setActiveView('academy')}
             className="flex items-center gap-3.5 text-start group cursor-pointer"
           >
-            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-[var(--kj-soft)] text-lg font-extrabold text-[var(--kj-green)]">
-              ✦
+            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-[var(--kj-soft)] text-[var(--kj-green)]">
+              <BookOpen className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <strong className="block text-sm font-bold text-[var(--kj-ink)] group-hover:text-[var(--kj-green)] transition-colors">
@@ -852,8 +856,8 @@ export const HomeView: React.FC = () => {
             onClick={() => setActiveView('practice')}
             className="flex items-center gap-3.5 text-start group cursor-pointer"
           >
-            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-[var(--kj-soft)] text-lg font-extrabold text-[var(--kj-green)]">
-              ◉
+            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-[var(--kj-soft)] text-[var(--kj-green)]">
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <strong className="block text-sm font-bold text-[var(--kj-ink)] group-hover:text-[var(--kj-green)] transition-colors">
@@ -868,8 +872,8 @@ export const HomeView: React.FC = () => {
             onClick={() => setActiveView('editor')}
             className="flex items-center gap-3.5 text-start group cursor-pointer"
           >
-            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-[var(--kj-soft)] text-lg font-extrabold text-[var(--kj-green)]">
-              ⌘
+            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-[var(--kj-soft)] text-[var(--kj-green)]">
+              <Terminal className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <strong className="block text-sm font-bold text-[var(--kj-ink)] group-hover:text-[var(--kj-green)] transition-colors">
@@ -884,8 +888,8 @@ export const HomeView: React.FC = () => {
             onClick={() => setActiveView('ai')}
             className="flex items-center gap-3.5 text-start group cursor-pointer"
           >
-            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-[var(--kj-soft)] text-lg font-extrabold text-[var(--kj-green)]">
-              ✺
+            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-[var(--kj-soft)] text-[var(--kj-green)]">
+              <Bot className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <strong className="block text-sm font-bold text-[var(--kj-ink)] group-hover:text-[var(--kj-green)] transition-colors">
