@@ -17,6 +17,7 @@ import {
   Globe,
   ArrowUpRight,
   Film,
+  Shield,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { APPEARANCE_THEMES } from '../data/themesCatalog';
@@ -40,10 +41,6 @@ const VIEW_METADATA: Record<
     names: { ckb: 'پەڕەی سەرەکی', kmr: 'بەرپەڕێ سەرەکی', ar: 'الصفحة الرئيسية', en: 'Home Page' },
     icon: Home,
   },
-  challenge: {
-    names: { ckb: 'چاڵنجی ڕۆژ', kmr: 'پرسیارا ڕۆژێ', ar: 'تحدي اليوم', en: 'Daily Challenge' },
-    icon: Zap,
-  },
   aitools: {
     names: { ckb: 'ئامرازەکانی AI (50)', kmr: 'ئامرازێن AI (50)', ar: 'أدوات الذكاء الاصطناعي (50)', en: 'TOP 50 AI Tools' },
     icon: Bot,
@@ -56,6 +53,10 @@ const VIEW_METADATA: Record<
     names: { ckb: 'ئەکادیمیا و وانەکان', kmr: 'ئەکادیمیا و وانە', ar: 'الأكاديمية والدروس', en: 'Academy & Courses' },
     icon: BookOpen,
   },
+  cyber: {
+    names: { ckb: 'سایبەر سکیورتی', kmr: 'سایبەر سکیورتی', ar: 'الأمن السيبراني', en: 'Cybersecurity Academy' },
+    icon: Shield,
+  },
   videos: {
     names: { ckb: 'وانە ڤیدیۆییەکان', kmr: 'وانەیێن ڤیدیۆ', ar: 'دروس الفيديو', en: 'Video Lessons' },
     icon: Film,
@@ -63,10 +64,6 @@ const VIEW_METADATA: Record<
   editor: {
     names: { ckb: 'تاقیگەی کۆد (Code Lab)', kmr: 'تاقیگەها کۆدی (Code Lab)', ar: 'مختبر الكود المباشر', en: 'Live Code Lab' },
     icon: Code2,
-  },
-  ai: {
-    names: { ckb: 'مامۆستای karejan AI', kmr: 'مامۆستایێ karejan AI', ar: 'مساعد karejan AI', en: 'karejan AI Tutor' },
-    icon: Sparkles,
   },
   practice: {
     names: { ckb: 'ڕاهێنان و تاقیکردنەوە', kmr: 'ڕاهێنان و ئەزموون', ar: 'التدريب والتقييم', en: 'Practice & Assessment' },
@@ -230,7 +227,7 @@ export const MaintenanceView: React.FC<MaintenanceViewProps> = ({
   const homeUnlocked = !isGlobal && !lockedTabs.includes('home');
 
   const availableViews: ActiveView[] = (
-    ['home', 'academy', 'videos', 'editor', 'ai', 'challenge', 'aitools', 'prompts', 'discover', 'appearance', 'pro', 'dashboard'] as ActiveView[]
+    ['home', 'academy', 'cyber', 'videos', 'editor', 'aitools', 'prompts', 'discover', 'appearance', 'pro', 'dashboard'] as ActiveView[]
   ).filter((v) => v !== view && !lockedTabs.includes(v));
 
   const displayMessage = (message && message.trim()) || copy.defaultMessage;

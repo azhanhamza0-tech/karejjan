@@ -18,11 +18,10 @@ export type PaymentStatus = 'pending' | 'approved' | 'rejected' | 'requires_revi
 export type ActiveView =
   | 'home'
   | 'academy'
+  | 'cyber'
   | 'videos'
   | 'editor'
-  | 'ai'
   | 'practice'
-  | 'challenge'
   | 'aitools'
   | 'prompts'
   | 'discover'

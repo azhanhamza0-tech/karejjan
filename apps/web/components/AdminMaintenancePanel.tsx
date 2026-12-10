@@ -22,6 +22,7 @@ import {
   Flame,
   Palette,
   Film,
+  Shield,
 } from 'lucide-react';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
@@ -51,22 +52,6 @@ interface TabMetadata {
 }
 
 const CORE_TAB_METADATA: Record<ActiveView, TabMetadata> = {
-  challenge: {
-    id: 'challenge',
-    names: {
-      ckb: 'پرسیاری ڕۆژ و چاڵنجی خێرا (Daily Challenge ⚡)',
-      kmr: 'پرسیارا ڕۆژێ و چالێنجا بلەز (Daily Challenge ⚡)',
-      ar: 'تحدي اليوم البرمجي ⚡',
-      en: 'Daily Code Challenge & Champions',
-    },
-    descs: {
-      ckb: 'چاڵنجی ٢٤ کاتژمێری پرۆگرامینگ، تاقیکردنەوە و تابلۆی پاڵەوانانی ئەمڕۆ',
-      kmr: 'چالێنجا ٢٤ دەمژمێری یا پرۆگرامسازیێ و لیستا قارەمانێن ئەڤرۆ',
-      ar: 'تحدي البرمجة كل ٢٤ ساعة، الاختبارات ولوحة أبطال اليوم',
-      en: '24-hour coding challenge, test runner, and daily champions leaderboard',
-    },
-    icon: Zap,
-  },
   aitools: {
     id: 'aitools',
     names: {
@@ -163,21 +148,21 @@ const CORE_TAB_METADATA: Record<ActiveView, TabMetadata> = {
     },
     icon: Film,
   },
-  ai: {
-    id: 'ai',
+  cyber: {
+    id: 'cyber',
     names: {
-      ckb: 'مێشکی زیرەکی دەستکرد (AI Assistant)',
-      kmr: 'یاریدەدەرێ زیرەکییا دەستکرد (AI Assistant)',
-      ar: 'مساعد الذكاء الاصطناعي (AI Assistant)',
-      en: 'KARÊJAN AI Assistant',
+      ckb: 'ئەکادیمیای سایبەر سکیورتی (٢٠ وانە و تاقیگە)',
+      kmr: 'ئەکادیمییا سایبەر سکیورتی (٢٠ وانە و تاقیگەهـ)',
+      ar: 'أكاديمية الأمن السيبراني (٢٠ درساً ومختبر تفاعلي)',
+      en: 'Cybersecurity Engineering Academy (20 Modules & Labs)',
     },
     descs: {
-      ckb: 'سیستەمی چات و یاریدەدەری زیرەکی پرۆگرامینگ',
-      kmr: 'سیستەمێ چات و هاریکارێ زیرەک بۆ پرۆگرامسازیێ',
-      ar: 'نظام المحادثة والمساعد الذكي للبرمجة',
-      en: 'AI coding tutor and debugging chat assistant',
+      ckb: 'بەشی تایبەتی سایبەر سکیورتی لە بنچینەوە تا شارەزا لەگەڵ ٤ ئامرازی پشکنینی زیندوو',
+      kmr: 'بەشێ تایبەت یێ سایبەر سکیورتی ژ سفرێ هەتا ئاستێ شارەزا و ئامرازێن پشکنینێ',
+      ar: 'منهج الأمن السيبراني المتكامل من الصفر إلى الخبير مع أدوات الفحص الحية',
+      en: '5-tier Zero-to-Expert cybersecurity curriculum, interactive simulations, and 4 workbench tools',
     },
-    icon: Sparkles,
+    icon: Shield,
   },
   practice: {
     id: 'practice',
@@ -279,13 +264,12 @@ const CORE_TAB_METADATA: Record<ActiveView, TabMetadata> = {
 
 function getDynamicManageableTabs(currentLockedTabs: ActiveView[] = []): TabMetadata[] {
   const standardViews: ActiveView[] = [
-    'challenge',
     'aitools',
     'prompts',
     'editor',
     'academy',
+    'cyber',
     'videos',
-    'ai',
     'discover',
     'appearance',
     'home',
@@ -526,25 +510,11 @@ export const AdminMaintenancePanel: React.FC<AdminMaintenancePanelProps> = ({ on
     void persistMaintenanceState(false, []);
   };
 
-  // Quick preset: Challenge Only (saves immediately)
-  const applyLockChallengeOnly = () => {
-    setEnabled(false);
-    setLockedTabs(['challenge']);
-    void persistMaintenanceState(false, ['challenge']);
-  };
-
   // Quick preset: Editor Only (saves immediately)
   const applyLockEditorOnly = () => {
     setEnabled(false);
     setLockedTabs(['editor']);
     void persistMaintenanceState(false, ['editor']);
-  };
-
-  // Quick preset: AI Only (saves immediately)
-  const applyLockAiOnly = () => {
-    setEnabled(false);
-    setLockedTabs(['ai']);
-    void persistMaintenanceState(false, ['ai']);
   };
 
   // Save changes to Firestore and sync to Server
@@ -657,22 +627,6 @@ export const AdminMaintenancePanel: React.FC<AdminMaintenancePanelProps> = ({ on
 
             <Button
               size="sm"
-              variant={!isGlobalActive && lockedTabs.length === 1 && lockedTabs.includes('challenge') ? 'primary' : 'secondary'}
-              onClick={applyLockChallengeOnly}
-            >
-              <Zap className="h-3.5 w-3.5" />
-              <span>
-                {pickLoc(locale, {
-                  ckb: '⚡ تەنها پرسیاری ڕۆژ (Challenge)',
-                  kmr: '⚡ تەنها پرسیارا ڕۆژێ (Challenge)',
-                  ar: '⚡ تحدي اليوم فقط',
-                  en: '⚡ Daily Challenge Only',
-                })}
-              </span>
-            </Button>
-
-            <Button
-              size="sm"
               variant={!isGlobalActive && lockedTabs.length === 1 && lockedTabs.includes('editor') ? 'primary' : 'secondary'}
               onClick={applyLockEditorOnly}
             >
@@ -683,22 +637,6 @@ export const AdminMaintenancePanel: React.FC<AdminMaintenancePanelProps> = ({ on
                   kmr: '🟡 تەنها تاقیگەها کۆدی (Code Lab)',
                   ar: '🟡 مختبر الكود فقط',
                   en: '🟡 Code Lab Only',
-                })}
-              </span>
-            </Button>
-
-            <Button
-              size="sm"
-              variant={!isGlobalActive && lockedTabs.length === 1 && lockedTabs.includes('ai') ? 'primary' : 'secondary'}
-              onClick={applyLockAiOnly}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>
-                {pickLoc(locale, {
-                  ckb: '🟡 تەنها چاتی AI',
-                  kmr: '🟡 تەنها چاتا AI',
-                  ar: '🟡 المساعد الذكي فقط',
-                  en: '🟡 AI Chat Only',
                 })}
               </span>
             </Button>

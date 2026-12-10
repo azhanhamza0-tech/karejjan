@@ -7,12 +7,11 @@ import { CursorGlow } from './components/CursorGlow';
 import { AuthModal } from './components/AuthModal';
 import { HomeView } from './components/HomeView';
 import { AcademyView } from './components/AcademyView';
+import { CyberSecurityView } from './components/CyberSecurityView';
 import { VideoLessonsView } from './components/VideoLessonsView';
 import { CodeEditorView } from './components/CodeEditorView';
-import { DailyChallengeRunner } from './components/DailyChallengeRunner';
 import { AiToolsHubView } from './components/AiToolsHubView';
 import { PromptsHubView } from './components/PromptsHubView';
-import { AiChatView } from './components/AiChatView';
 import { DiscoveryView } from './components/DiscoveryView';
 import { AppearanceView } from './components/AppearanceView';
 import { ProPurchaseView } from './components/ProPurchaseView';
@@ -21,6 +20,7 @@ import { AdminView } from './components/AdminView';
 import { MaintenanceView } from './components/MaintenanceView';
 import { TOP_50_AI_TOOLS } from './data/top50AiTools';
 import { GOLDEN_PROMPTS } from './data/promptsCatalog';
+import { CYBER_LESSONS } from './data/cyber';
 import { cleanTitle, pickLoc } from './i18n/translations';
 import type { ActiveView, Locale } from './types/domain';
 
@@ -28,12 +28,11 @@ const TAB_NAMES_LOC: Record<Locale, Record<ActiveView, string>> = {
   ckb: {
     home: 'سەرەکی',
     academy: 'ئەکادیمیا',
+    cyber: 'سایبەر سکیورتی',
     videos: 'وانەی ڤیدیۆ',
-    challenge: 'چاڵنجی ڕۆژ',
     aitools: 'ئامرازەکانی AI',
     prompts: 'پرۆمپتەکان',
     editor: 'تاقیگەی کۆد',
-    ai: 'چاتی AI',
     practice: 'ڕاهێنان',
     discover: 'سەرچاوەکان',
     appearance: 'ڕووکار و ڕەنگ',
@@ -44,12 +43,11 @@ const TAB_NAMES_LOC: Record<Locale, Record<ActiveView, string>> = {
   kmr: {
     home: 'سەرەکی',
     academy: 'ئەکادیمیا',
+    cyber: 'سایبەر سکیورتی',
     videos: 'وانەیێن ڤیدیۆ',
-    challenge: 'پرسیارا ڕۆژێ',
     aitools: 'ئامرازێن AI',
     prompts: 'پرۆمپت',
     editor: 'تاقیگەها کۆدی',
-    ai: 'چاتا AI',
     practice: 'ڕاهێنان',
     discover: 'ژێدەر',
     appearance: 'ڕووکار و ڕەنگ',
@@ -60,12 +58,11 @@ const TAB_NAMES_LOC: Record<Locale, Record<ActiveView, string>> = {
   ar: {
     home: 'الرئيسية',
     academy: 'الأكاديمية',
+    cyber: 'الأمن السيبراني',
     videos: 'دروس الفيديو',
-    challenge: 'تحدي اليوم',
     aitools: 'أدوات AI',
     prompts: 'الأوامر',
     editor: 'مختبر الكود',
-    ai: 'مساعد AI',
     practice: 'التمارين',
     discover: 'الموارد',
     appearance: 'المظهر والألوان',
@@ -76,12 +73,11 @@ const TAB_NAMES_LOC: Record<Locale, Record<ActiveView, string>> = {
   en: {
     home: 'Home',
     academy: 'Academy',
+    cyber: 'Cybersecurity',
     videos: 'Video Lessons',
-    challenge: 'Challenge',
     aitools: 'AI Tools',
     prompts: 'Prompts',
     editor: 'Code Lab',
-    ai: 'AI Tutor',
     practice: 'Practice',
     discover: 'Resources',
     appearance: 'Appearance',
@@ -92,7 +88,7 @@ const TAB_NAMES_LOC: Record<Locale, Record<ActiveView, string>> = {
 };
 
 const QuickSearchDialog: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
-  const { locale, courses, lessons, videoLessons, setActiveView, setActiveLessonId, setActiveVideoId } = useApp();
+  const { locale, firebaseUser, courses, lessons, videoLessons, setActiveView, setActiveLessonId, setActiveVideoId } = useApp();
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -104,6 +100,19 @@ const QuickSearchDialog: React.FC<{ open: boolean; onClose: () => void }> = ({ o
     const out: { label: string; sub: string; action: () => void }[] = [];
 
     if (!q) {
+      out.push({
+        label: TAB_NAMES_LOC[locale].cyber,
+        sub: pickLoc(locale, {
+          ckb: '٢٠ وانەی قووڵ + تاقیگەی زیندوو · ئەکادیمیای سایبەر',
+          kmr: '٢٠ وانە و تاقیگەها زیندوو · سایبەر سکیورتی',
+          ar: '٢٠ درساً احترافياً + مختبر حي · الأمن السيبراني',
+          en: '20 Modules + Live Labs · Cybersecurity Academy',
+        }),
+        action: () => {
+          setActiveView('cyber');
+          onClose();
+        },
+      });
       courses.slice(0, 6).forEach((c) => {
         const title = cleanTitle(c.titles[locale] || c.titles.en);
         out.push({
@@ -124,6 +133,53 @@ const QuickSearchDialog: React.FC<{ open: boolean; onClose: () => void }> = ({ o
       });
       return out;
     }
+
+    if (
+      q.includes('cyber') ||
+      q.includes('sec') ||
+      q.includes('owasp') ||
+      q.includes('idor') ||
+      q.includes('xss') ||
+      q.includes('sql') ||
+      q.includes('jwt') ||
+      q.includes('soc') ||
+      q.includes('سایبەر') ||
+      q.includes('ئاسایش') ||
+      q.includes('سیبراني')
+    ) {
+      out.push({
+        label: TAB_NAMES_LOC[locale].cyber,
+        sub: '20 Modules + Live Labs',
+        action: () => {
+          setActiveView('cyber');
+          onClose();
+        },
+      });
+    }
+
+    CYBER_LESSONS.forEach((cl) => {
+      if (out.length >= 14) return;
+      const clLoc = cl.translations[locale] || cl.translations.en;
+      if (
+        clLoc.title.toLowerCase().includes(q) ||
+        cl.translations.en.title.toLowerCase().includes(q) ||
+        cl.owaspRef.toLowerCase().includes(q)
+      ) {
+        out.push({
+          label: clLoc.title,
+          sub: `${TAB_NAMES_LOC[locale].cyber} · #${String(cl.order).padStart(2, '0')}`,
+          action: () => {
+            try {
+              const key = `karejan_cyber_v1_${firebaseUser?.uid || 'guest'}`;
+              const prev = JSON.parse(localStorage.getItem(key) || '{}');
+              localStorage.setItem(key, JSON.stringify({ ...prev, activeLessonId: cl.id }));
+            } catch {}
+            setActiveView('cyber');
+            onClose();
+          },
+        });
+      }
+    });
 
     if (
       q.includes('video') ||
@@ -255,7 +311,7 @@ const QuickSearchDialog: React.FC<{ open: boolean; onClose: () => void }> = ({ o
     });
 
     return out.slice(0, 12);
-  }, [query, courses, lessons, videoLessons, locale, setActiveLessonId, setActiveVideoId, setActiveView, onClose]);
+  }, [query, firebaseUser, courses, lessons, videoLessons, locale, setActiveLessonId, setActiveVideoId, setActiveView, onClose]);
 
   if (!open) return null;
 
@@ -441,12 +497,11 @@ const KarejanShell: React.FC = () => {
           <>
             {activeView === 'home' && <HomeView />}
             {activeView === 'academy' && <AcademyView />}
+            {activeView === 'cyber' && <CyberSecurityView />}
             {activeView === 'videos' && <VideoLessonsView />}
-            {activeView === 'challenge' && <DailyChallengeRunner />}
             {activeView === 'aitools' && <AiToolsHubView />}
             {activeView === 'prompts' && <PromptsHubView />}
             {activeView === 'editor' && <CodeEditorView />}
-            {activeView === 'ai' && <AiChatView />}
             {activeView === 'practice' && <AcademyView />}
             {activeView === 'discover' && <DiscoveryView />}
             {activeView === 'appearance' && <AppearanceView />}
@@ -493,11 +548,11 @@ const KarejanShell: React.FC = () => {
                 <button type="button" onClick={() => setActiveView('academy')} className="block hover:text-[var(--kj-footer-accent)] cursor-pointer">
                   {TAB_NAMES_LOC[locale].academy}
                 </button>
+                <button type="button" onClick={() => setActiveView('cyber')} className="block hover:text-[var(--kj-footer-accent)] cursor-pointer">
+                  {TAB_NAMES_LOC[locale].cyber}
+                </button>
                 <button type="button" onClick={() => setActiveView('videos')} className="block hover:text-[var(--kj-footer-accent)] cursor-pointer">
                   {TAB_NAMES_LOC[locale].videos}
-                </button>
-                <button type="button" onClick={() => setActiveView('challenge')} className="block hover:text-[var(--kj-footer-accent)] cursor-pointer">
-                  {TAB_NAMES_LOC[locale].challenge}
                 </button>
                 <button type="button" onClick={() => setActiveView('practice')} className="block hover:text-[var(--kj-footer-accent)] cursor-pointer">
                   {TAB_NAMES_LOC[locale].practice}
@@ -515,9 +570,6 @@ const KarejanShell: React.FC = () => {
               <div className="space-y-2.5 text-sm">
                 <button type="button" onClick={() => setActiveView('editor')} className="block hover:text-[var(--kj-footer-accent)] cursor-pointer">
                   {TAB_NAMES_LOC[locale].editor}
-                </button>
-                <button type="button" onClick={() => setActiveView('ai')} className="block hover:text-[var(--kj-footer-accent)] cursor-pointer">
-                  {TAB_NAMES_LOC[locale].ai}
                 </button>
                 <button type="button" onClick={() => setActiveView('aitools')} className="block hover:text-[var(--kj-footer-accent)] cursor-pointer">
                   {TAB_NAMES_LOC[locale].aitools}

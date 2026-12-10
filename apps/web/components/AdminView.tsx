@@ -53,11 +53,10 @@ import { Button, Modal, Surface } from './ui/Primitives';
 import { AdminDiscoveryPanel } from './AdminDiscoveryPanel';
 import { AdminCoursesPanel } from './AdminCoursesPanel';
 import { AdminMaintenancePanel } from './AdminMaintenancePanel';
-import { AdminDailyChallengePanel } from './AdminDailyChallengePanel';
 import { AdminVideosPanel } from './AdminVideosPanel';
 import { DISCOVERY_COPY } from '../i18n/discoveryCopy';
 
-type AdminTab = 'lessons' | 'courses' | 'videos' | 'studio' | 'challenge' | 'discovery' | 'maintenance' | 'payments' | 'settings' | 'audit';
+type AdminTab = 'lessons' | 'courses' | 'videos' | 'studio' | 'discovery' | 'maintenance' | 'payments' | 'settings' | 'audit';
 
 function addOneMonth(base: Date): Date {
   const next = new Date(base.getTime());
@@ -1056,7 +1055,6 @@ export const AdminView: React.FC = () => {
     { id: 'lessons', label: t.admin.lessonsTab, visible: isStaff },
     { id: 'courses', label: locale === 'ckb' ? 'کەتەگۆری و کۆرسەکان' : locale === 'kmr' ? 'کەتەگۆری و کۆرس' : locale === 'ar' ? 'التصنيفات والدورات' : 'Categories & Courses', visible: isStaff },
     { id: 'videos', label: locale === 'ckb' ? '🎬 وانە ڤیدیۆکان' : locale === 'kmr' ? '🎬 وانەیێن ڤیدیۆ' : locale === 'ar' ? '🎬 دروس الفيديو' : '🎬 Video Lessons', visible: isPaymentAdmin },
-    { id: 'challenge', label: locale === 'ckb' ? '⚡ پرسیاری ڕۆژ' : locale === 'kmr' ? '⚡ پرسیارا ڕۆژێ' : locale === 'ar' ? '⚡ تحدي اليوم' : '⚡ Daily Challenge', visible: isStaff },
     { id: 'studio', label: t.admin.studioTab, visible: isStaff },
     { id: 'discovery', label: DISCOVERY_COPY[locale].admin.tabLabel, visible: isStaff },
     { id: 'maintenance', label: locale === 'ckb' ? '🛠️ دۆخی چاکسازی' : locale === 'kmr' ? '🛠️ دەلیڤێ چاکسازیێ' : locale === 'ar' ? '🛠️ وضع الصيانة' : '🛠️ Maintenance Mode', visible: isPaymentAdmin },
@@ -1166,9 +1164,6 @@ export const AdminView: React.FC = () => {
 
       {/* ==================== PHASE 5: DISCOVERY CMS ==================== */}
       {tab === 'discovery' && <AdminDiscoveryPanel onAudit={writeAuditLog} onBanner={notify} />}
-
-      {/* ==================== DAILY CODE CHALLENGE CMS ==================== */}
-      {tab === 'challenge' && <AdminDailyChallengePanel />}
 
       {/* ==================== MAINTENANCE HUB ==================== */}
       {tab === 'maintenance' && <AdminMaintenancePanel onAudit={writeAuditLog} onBanner={notify} />}

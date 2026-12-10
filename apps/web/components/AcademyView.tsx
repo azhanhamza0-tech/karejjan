@@ -732,9 +732,6 @@ export const AcademyView: React.FC = () => {
                 {copy.needHandDesc}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-bold text-[var(--kj-green)]">
-                <button type="button" onClick={() => setActiveView('ai')} className="hover:underline cursor-pointer">
-                  {copy.askAiLink} ↗
-                </button>
                 <button type="button" onClick={() => openLessonInEditor(currentLesson)} className="hover:underline cursor-pointer">
                   {copy.openCodeLabLink} ↗
                 </button>

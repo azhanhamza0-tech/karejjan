@@ -461,16 +461,6 @@ export const AiToolsHubView: React.FC = () => {
                       </span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
-
-                    {isKarejan && (
-                      <button
-                        type="button"
-                        onClick={() => setActiveView('ai')}
-                        className="inline-flex items-center gap-1 rounded-[5px] border border-[var(--kj-border-strong)] bg-[var(--kj-card)] px-3 py-1.5 text-xs font-semibold text-[var(--kj-ink)] hover:bg-[var(--kj-elevated)] cursor-pointer"
-                      >
-                        <span>{pickLoc(locale, { ckb: 'چات 💬', kmr: 'چات 💬', ar: 'محادثة 💬', en: 'Open Chat 💬' })}</span>
-                      </button>
-                    )}
                   </div>
 
                   <button

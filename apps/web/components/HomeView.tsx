@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { pickLoc } from '../i18n/translations';
-import { CLIENT_DAILY_CHALLENGES } from '../data/dailyChallengesCatalog';
 import { TOP_50_AI_TOOLS } from '../data/top50AiTools';
 import { GOLDEN_PROMPTS } from '../data/promptsCatalog';
 import type { ActiveView, Locale, TrackId } from '../types/domain';
@@ -318,7 +317,7 @@ const HOME_COPY: Record<
     b3Title: 'بەپێی کاتی خۆت',
     b3Sub: 'تاقیگەی کۆد و ڤیدیۆ هەر کاتێک ئامادەیت',
     b4Title: 'پێکەوە گەشە بکەین',
-    b4Sub: 'مامۆستای AI و کۆمەڵگایەکی فێرکار',
+    b4Sub: 'ئەکادیمیای سایبەر سکیورتی و کۆمەڵگایەکی فێرکار',
     coursesEyebrow: 'هەنگاوی یەکەم بۆ داهاتوو',
     coursesHeading: 'ئەمڕۆ چی فێر دەبیت؟',
     coursesSub: 'لە وانەیەک دەست پێ بکە و بیرۆکەکانت بکە بە ڕاستی.',
@@ -326,14 +325,14 @@ const HOME_COPY: Record<
     exploreCourse: 'دەستپێکردنی وانە',
     lessonsUnit: 'وانە',
     completedLabel: 'تەواوکراو',
-    practiceCardBadge: 'چاڵنج و ئەزموون',
-    practiceCardTitle: 'چاڵنج و ڕاهێنان',
-    practiceCardSub: 'بە کردار بیسەلمێنە',
-    practiceCardDesc: 'چاڵنجی ڕۆژانەی JavaScript و ڕاهێنانە کارلێککارەکان.',
-    practiceCardCta: 'کردنەوەی چاڵنج ←',
+    practiceCardBadge: 'ئاسایشی سایبەر',
+    practiceCardTitle: 'سایبەر سکیورتی',
+    practiceCardSub: 'لە سفرەوە تا شارەزا',
+    practiceCardDesc: '٢٠ وانەی قووڵی OWASP، کڵاود، SOC و ئاسایشی AI لەگەڵ تاقیگەی زیندوو.',
+    practiceCardCta: 'کردنەوەی سایبەر سکیورتی ←',
     featuresEyebrow: 'هەموو تایبەتمەندییەکانی karejan',
     featuresHeading: 'تەواوی ئامرازەکانی فێربوون لە یەک شوێن',
-    featuresSub: 'لە وانەی ڤیدیۆیی و تاقیگەی کۆدەوە تا مامۆستای زیرەک، ڕووکارەکان و ٥٠ ئامرازی AI.',
+    featuresSub: 'لە سایبەر سکیورتی، وانەی ڤیدیۆیی و تاقیگەی کۆدەوە تا ڕووکارەکان و ٥٠ ئامرازی AI.',
     adminShortcut: 'پانێڵی ئەدمین',
     mottoEyebrow: 'پێکەوە فێردەبین',
     mottoTitle: 'بە یەکدەنگی، داهاتوو دەنووسین.',
@@ -374,7 +373,7 @@ const HOME_COPY: Record<
     b3Title: 'ل دویڤ دەمێ خۆ',
     b3Sub: 'تاقیگەهـ و ڤیدیۆ هەر دەمێ تو بەرهەڤ بی',
     b4Title: 'پێکڤە مەزن ببین',
-    b4Sub: 'مامۆستایێ AI و کۆمەڵگەها فێربوونێ',
+    b4Sub: 'ئەکادیمییا سایبەر سکیورتی و کۆمەڵگەها فێربوونێ',
     coursesEyebrow: 'پێنگاڤا ئێکێ بۆ پاشەڕۆژێ',
     coursesHeading: 'ئەڤرۆ دێ چ فێربی؟',
     coursesSub: 'ژ وانەیەکێ دەست پێ بکە و هزرێن خۆ بکە ڕاستی.',
@@ -382,14 +381,14 @@ const HOME_COPY: Record<
     exploreCourse: 'دەستپێکرنا وانەیێ',
     lessonsUnit: 'وانە',
     completedLabel: 'تمامبوویە',
-    practiceCardBadge: 'چالێنج',
-    practiceCardTitle: 'چالێنج و ڕاهێنان',
-    practiceCardSub: 'ب کردار بسەلمینە',
-    practiceCardDesc: 'چالێنجا ڕۆژانە یا JavaScript و ئەزموونێن تێکەڵکری.',
-    practiceCardCta: 'ڤەکرنا چالێنجێ ←',
+    practiceCardBadge: 'سایبەر سکیورتی',
+    practiceCardTitle: 'سایبەر سکیورتی',
+    practiceCardSub: 'ژ سفرێ هەتا شارەزا',
+    practiceCardDesc: '٢٠ وانەیێن قووڵ یێن OWASP، کڵاود، SOC و ئاسایشا AI دگەل تاقیگەهێ.',
+    practiceCardCta: 'ڤەکرنا سایبەر سکیورتی ←',
     featuresEyebrow: 'تایبەتمەندیێن karejan',
     featuresHeading: 'هەمی ئامرازێن فێربوونێ د ئێک جهدا',
-    featuresSub: 'ژ وانەیێن ڤیدیۆ و تاقیگەهێ هەتا مامۆستایێ زیرەک و ٥٠ ئامرازێن AI.',
+    featuresSub: 'ژ سایبەر سکیورتی، وانەیێن ڤیدیۆ و تاقیگەهێ هەتا ڕووکاران و ٥٠ ئامرازێن AI.',
     adminShortcut: 'پانێلێ ڕێڤەبەریێ',
     mottoEyebrow: 'پێکڤە فێردبین',
     mottoTitle: 'ب ئێکدەنگی، پاشەڕۆژێ دنڤیسین.',
@@ -430,7 +429,7 @@ const HOME_COPY: Record<
     b3Title: 'على وقتك الخاص',
     b3Sub: 'مختبر كود وفيديو متاحان دائماً',
     b4Title: 'ننمو معاً',
-    b4Sub: 'مساعد AI ذكي ومجتمع تعليمي متكامل',
+    b4Sub: 'أكاديمية الأمن السيبراني ومجتمع تعليمي متكامل',
     coursesEyebrow: 'الخطوة الأولى نحو المستقبل',
     coursesHeading: 'ماذا ستتعلّم اليوم؟',
     coursesSub: 'ابدأ من مسار واحد وحوّل أفكارك إلى تطبيقات حقيقية.',
@@ -438,14 +437,14 @@ const HOME_COPY: Record<
     exploreCourse: 'بدء المسار',
     lessonsUnit: 'درس',
     completedLabel: 'مكتمل',
-    practiceCardBadge: 'التحديات',
-    practiceCardTitle: 'التحدي اليومي والتمارين',
-    practiceCardSub: 'طبّق ما تعلّمته',
-    practiceCardDesc: 'تحديات JavaScript اليومية والاختبارات المدمجة.',
-    practiceCardCta: 'ابدأ التحدي ←',
+    practiceCardBadge: 'الأمن السيبراني',
+    practiceCardTitle: 'الأمن السيبراني',
+    practiceCardSub: 'من الصفر إلى الخبير',
+    practiceCardDesc: '٢٠ درساً عميقاً في OWASP والسحابة و SOC وأمن AI مع مختبر تفاعلي.',
+    practiceCardCta: 'فتح الأمن السيبراني ←',
     featuresEyebrow: 'مميزات karejan الشاملة',
     featuresHeading: 'جميع أدوات المنصة في مكان واحد',
-    featuresSub: 'من دروس الفيديو ومختبر الكود إلى المساعد الذكي والثيمات وأدوات AI.',
+    featuresSub: 'من الأمن السيبراني ودروس الفيديو ومختبر الكود إلى الثيمات وأدوات AI.',
     adminShortcut: 'لوحة الإدارة',
     mottoEyebrow: 'نتعلّم معاً',
     mottoTitle: 'بوحدتنا نصنع المستقبل.',
@@ -486,7 +485,7 @@ const HOME_COPY: Record<
     b3Title: 'At your own pace',
     b3Sub: 'Live Code Lab & HD video anytime',
     b4Title: 'Grow together',
-    b4Sub: 'AI Tutor & supportive coding community',
+    b4Sub: 'Cybersecurity Academy & supportive coding community',
     coursesEyebrow: 'FIRST STEP TOWARD THE FUTURE',
     coursesHeading: 'What will you learn today?',
     coursesSub: 'Start with a lesson and turn your ideas into real software.',
@@ -494,14 +493,14 @@ const HOME_COPY: Record<
     exploreCourse: 'Start course',
     lessonsUnit: 'lessons',
     completedLabel: 'completed',
-    practiceCardBadge: 'CHALLENGES',
-    practiceCardTitle: 'Challenges & Tests',
-    practiceCardSub: 'Prove your skills',
-    practiceCardDesc: 'Daily JavaScript missions and integrated quizzes.',
-    practiceCardCta: 'Start practice →',
+    practiceCardBadge: 'CYBERSECURITY',
+    practiceCardTitle: 'Cybersecurity Academy',
+    practiceCardSub: 'Zero to Principal Architect',
+    practiceCardDesc: '20 deep OWASP, Cloud, SOC & AI Security modules with live interactive labs.',
+    practiceCardCta: 'Open Cybersecurity →',
     featuresEyebrow: 'ALL karejan FEATURES',
     featuresHeading: 'Every learning tool in one ecosystem',
-    featuresSub: 'HD Video Academy, Live Code Lab, AI Tutor, 6 Appearance Themes & TOP 50 AI Tools.',
+    featuresSub: 'Cybersecurity Academy, HD Video Lessons, Live Code Lab, 6 Appearance Themes & TOP 50 AI Tools.',
     adminShortcut: 'Admin Console',
     mottoEyebrow: 'LEARNING TOGETHER',
     mottoTitle: 'United, we write the future.',
@@ -530,8 +529,6 @@ export const HomeView: React.FC = () => {
   const copy = pickLoc(locale, HOME_COPY);
 
   const isStaff = staffRole !== 'user';
-  const todayChallenge = CLIENT_DAILY_CHALLENGES[0];
-  const challengeTitle = todayChallenge.titles[locale] || todayChallenge.titles.en || todayChallenge.titles.ckb;
 
   const lessonCountsByTrack = useMemo(() => {
     const counts: Record<string, { total: number; done: number }> = {};
@@ -568,6 +565,38 @@ export const HomeView: React.FC = () => {
   const platformFeatures: PlatformFeatureItem[] = useMemo(
     () => [
       {
+        id: 'cybersecurity-academy',
+        view: 'cyber',
+        badge: '20 MODULES + LABS',
+        toneClass: TONE_MAP.green,
+        searchKeys: 'cybersecurity owasp pentest soc cloud ai security idor sqli xss jwt zero trust',
+        icon: <Shield className="h-5 w-5" />,
+        title: {
+          ckb: 'ئەکادیمیای سایبەر سکیورتی',
+          kmr: 'ئەکادیمییا سایبەر سکیورتی',
+          ar: 'أكاديمية الأمن السيبراني',
+          en: 'Cybersecurity Academy',
+        },
+        subtitle: {
+          ckb: 'لە سفرەوە تا تەلارسازی شارەزا',
+          kmr: 'ژ سفرێ هەتا ئاستێ شارەزا',
+          ar: 'من الصفر حتى مستوى الخبير المعماري',
+          en: 'Zero to Principal Security Architect',
+        },
+        desc: {
+          ckb: '٢٠ وانەی قووڵی جیهانی (OWASP، ئاسایشی فینتێک، کڵاود، SOC و AI) لەگەڵ تاقیگەی زیندوو، پینەکردنی کۆد و ٤ ئامرازی پشکنینی ئەمنی.',
+          kmr: '٢٠ وانەیێن قووڵ (OWASP، فینتێک، کڵاود، SOC و AI) دگەل تاقیگەها زیندوو و ٤ ئامرازێن پشکنینێ.',
+          ar: '٢٠ درساً عميقاً مع محاكيات تفاعلية وتحديات إصلاح الكود و ٤ أدوات هندسة أمنية حية.',
+          en: '20 vetted engineering modules across OWASP, Fintech Logic, Cloud, SOC & AI Security with live labs and 4 security tools.',
+        },
+        cta: {
+          ckb: 'چوونە ناو سایبەر سکیورتی',
+          kmr: 'ڤەکرنا سایبەر سکیورتی',
+          ar: 'ادخل أكاديمية الأمن',
+          en: 'Enter Cyber Academy',
+        },
+      },
+      {
         id: 'video-academy',
         view: 'videos',
         badge: publishedVideoCount > 0 ? `${publishedVideoCount} HD VIDEO` : 'HD VIDEO',
@@ -600,23 +629,6 @@ export const HomeView: React.FC = () => {
           en: 'Write HTML, CSS & JS side-by-side with starter templates and cloud snippets.',
         },
         cta: { ckb: 'کردنەوەی تاقیگە', kmr: 'ڤەکرنا تاقیگەهێ', ar: 'افتح المختبر', en: 'Open Code Lab' },
-      },
-      {
-        id: 'ai-tutor',
-        view: 'ai',
-        badge: '4 LANGUAGES',
-        toneClass: TONE_MAP.purple,
-        searchKeys: 'ai tutor assistant chat bot mentor karejan',
-        icon: <Sparkles className="h-5 w-5" />,
-        title: { ckb: 'مامۆستای karejan AI', kmr: 'مامۆستایێ karejan AI', ar: 'المساعد الذكي karejan AI', en: 'karejan AI Tutor' },
-        subtitle: { ckb: 'یاریدەدەری ٢٤ کاتژمێری', kmr: 'هاریکارێ ٢٤ دەمژمێری', ar: 'مساعد برمجي فوري', en: 'Instant coding mentor' },
-        desc: {
-          ckb: 'پرسیار بکە و هەڵەی کۆدەکانت بە کوردی، عەرەبی یان ئینگلیزی چاک بکە.',
-          kmr: 'پرسیاران بکە و شاشییێن کۆدێ خۆ ب کوردی یان ئینگلیزی چارەسەر بکە.',
-          ar: 'اسأل عن أي مفهوم أو أصلح أخطاء الكود بلغتك مع أمثلة قابلة للتشغيل.',
-          en: 'Debug code, get clear explanations, and learn faster in all 4 languages.',
-        },
-        cta: { ckb: 'دەستپێکردنی چات', kmr: 'دەستپێکرنا چاتێ', ar: 'ابدأ المحادثة', en: 'Chat with AI' },
       },
       {
         id: 'ai-tools',
@@ -714,9 +726,9 @@ export const HomeView: React.FC = () => {
     { label: 'PYTHON', action: () => handleOpenCourse('python') },
     { label: 'REACT', action: () => handleOpenCourse('react') },
     { label: 'TYPESCRIPT', action: () => handleOpenCourse('tsx') },
+    { label: 'CYBERSECURITY', action: () => setActiveView('cyber') },
     { label: 'VIDEO LESSONS', action: () => setActiveView('videos') },
     { label: 'CODE LAB', action: () => setActiveView('editor') },
-    { label: 'AI TUTOR', action: () => setActiveView('ai') },
   ];
 
   return (
@@ -881,7 +893,7 @@ export const HomeView: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setActiveView('ai')}
+            onClick={() => setActiveView('cyber')}
             className="flex items-center gap-3.5 text-start group cursor-pointer"
           >
             <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-[var(--kj-soft)] text-lg font-extrabold text-[var(--kj-green)]">
@@ -966,10 +978,10 @@ export const HomeView: React.FC = () => {
             );
           })}
 
-          {/* 9th Card: Daily Challenges & Real Assessments */}
+          {/* 9th Card: Cybersecurity Engineering Academy */}
           <button
             type="button"
-            onClick={() => setActiveView('challenge')}
+            onClick={() => setActiveView('cyber')}
             className="group flex min-h-[228px] flex-col rounded-[17px] border border-[var(--kj-border)] bg-[var(--kj-card)] p-6 text-start transition-all hover:-translate-y-0.5 hover:border-[var(--kj-green)] hover:shadow-md cursor-pointer"
           >
             <div className="flex w-full items-start justify-between">
@@ -1091,12 +1103,6 @@ export const HomeView: React.FC = () => {
               <br />
               {copy.mottoDesc2}
             </p>
-            <p className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[var(--kj-green)]">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
-              <span>
-                {copy.todayLiveChallenge} {challengeTitle} (+{todayChallenge.points} {copy.ptsUnit})
-              </span>
-            </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
@@ -1109,11 +1115,11 @@ export const HomeView: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => setActiveView('challenge')}
+                onClick={() => setActiveView('cyber')}
                 className="inline-flex items-center gap-2 rounded-[12px] border border-[var(--kj-border-strong)] bg-[var(--kj-card)] px-5 py-3 text-sm font-bold text-[var(--kj-green)] transition-colors hover:bg-[var(--kj-soft)] cursor-pointer"
               >
-                <Zap className="h-4 w-4" />
-                <span>{copy.solveChallengeBtn}</span>
+                <Shield className="h-4 w-4" />
+                <span>{copy.practiceCardTitle}</span>
               </button>
             </div>
           </div>

@@ -133,12 +133,6 @@ export const PromptsHubView: React.FC = () => {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const handleTryInChat = (prompt: GoldenPrompt, e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    navigator.clipboard.writeText(getTemplate(prompt));
-    setActiveView('ai');
-  };
-
   return (
     <div>
       {/* Compact Page Header */}
@@ -349,20 +343,6 @@ export const PromptsHubView: React.FC = () => {
                         : pickLoc(locale, { ckb: 'کۆپیکردنی پرۆمپت', kmr: 'کۆپیکرنا پرۆمپتی', ar: 'نسخ الأمر', en: 'Copy Prompt' })}
                     </span>
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={(e) => handleTryInChat(prompt, e)}
-                    title={pickLoc(locale, {
-                      ckb: 'تاقیکردنەوە لە چاتی karejan',
-                      kmr: 'تاقیکرن د چاتا karejan دا',
-                      ar: 'جرّبه في محادثة karejan AI',
-                      en: 'Try inside karejan AI Chat',
-                    })}
-                    className="inline-flex items-center gap-1 rounded-[5px] border border-[var(--kj-border-strong)] bg-[var(--kj-card)] px-2.5 py-1.5 text-xs font-semibold text-[var(--kj-ink)] hover:bg-[var(--kj-elevated)] transition-colors cursor-pointer"
-                  >
-                    <span>{pickLoc(locale, { ckb: 'چات 💬', kmr: 'چات 💬', ar: 'محادثة 💬', en: 'AI Chat 💬' })}</span>
-                  </button>
                 </div>
               </div>
             );
@@ -511,16 +491,14 @@ export const PromptsHubView: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => handleTryInChat(activeModalPrompt)}
+                  onClick={() => handleCopy(activeModalPrompt)}
                   className="kj-btn-primary inline-flex items-center gap-1.5 rounded-[6px] px-4 py-2 text-xs cursor-pointer"
                 >
+                  {copiedId === activeModalPrompt.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>
-                    {pickLoc(locale, {
-                      ckb: 'کۆپیکردن و کردنەوە لە چاتی karejan 💬',
-                      kmr: 'کۆپیکرن و ڤەکرن د چاتا karejan دا 💬',
-                      ar: 'نسخ وفتح في محادثة karejan AI 💬',
-                      en: 'Copy & Open in karejan AI 💬',
-                    })}
+                    {copiedId === activeModalPrompt.id
+                      ? pickLoc(locale, { ckb: 'کۆپی کرا!', kmr: 'هاتە کۆپیکرن!', ar: 'تم النسخ!', en: 'Copied!' })
+                      : pickLoc(locale, { ckb: 'کۆپیکردنی پرۆمپت', kmr: 'کۆپیکرنا پرۆمپتی', ar: 'نسخ الأمر', en: 'Copy Prompt' })}
                   </span>
                 </button>
               </div>

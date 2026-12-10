@@ -80,10 +80,17 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
 
   const primaryNav: { id: ActiveView; label: string }[] = [
     { id: 'academy', label: t.nav.academy },
+    {
+      id: 'cyber',
+      label: pickLoc(locale, {
+        ckb: 'سایبەر سکیورتی',
+        kmr: 'سایبەر سکیورتی',
+        ar: 'الأمن السيبراني',
+        en: 'Cybersecurity',
+      }),
+    },
     { id: 'videos', label: pickLoc(locale, { ckb: 'وانەی ڤیدیۆ', kmr: 'وانەیێن ڤیدیۆ', ar: 'دروس الفيديو', en: 'Videos' }) },
-    { id: 'challenge', label: pickLoc(locale, { ckb: 'چاڵنجی ڕۆژ', kmr: 'پرسیارا ڕۆژێ', ar: 'تحدي اليوم', en: 'Exercises' }) },
     { id: 'editor', label: t.nav.editor },
-    { id: 'ai', label: pickLoc(locale, { ckb: 'مامۆستای AI', kmr: 'مامۆستایێ AI', ar: 'المساعد AI', en: 'AI Tutor' }) },
   ];
 
   const appearanceLabel = pickLoc(locale, {
@@ -165,7 +172,7 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
         </button>
 
         {/* Zone 2: Clean Center Primary Navigation */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 xl:gap-5">
           {primaryNav.map((item) => {
             const active = activeView === item.id;
             const isLocked = Boolean(
@@ -176,7 +183,7 @@ export const TopBar: React.FC<{ onOpenSearch?: () => void }> = ({ onOpenSearch }
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`inline-flex items-center gap-1.5 border-b-2 py-2 text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 border-b-2 py-2 text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'border-[var(--kj-green)] text-[var(--kj-green)]'
                     : 'border-transparent text-[var(--kj-ink)]/85 hover:text-[var(--kj-green)]'
